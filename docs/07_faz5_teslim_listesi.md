@@ -42,5 +42,6 @@
 - [x] Kapsam: `data/` ve makale PDF'i teslim dışı, [`08_veri_ve_kapsam.md`](08_veri_ve_kapsam.md).
 - [x] Son denetim ve son yedek (bölüm 1).
 - [ ] Yedeğin ayrı bir diske kopyalanması (öneri).
-- [x] Commit ve push: `ExfilGraph` adlı özel (private) GitHub deposu.
+- [x] Genel rapor: [`ExfilGraph_Genel_Rapor.pdf`](../reports/ExfilGraph_Genel_Rapor.pdf); kaynak `reports/genel_rapor.md`, derleme `scripts/genel_rapor.py`.
+- [x] Commit ve push: [Doki54TR/ExfilGraph](https://github.com/Doki54TR/ExfilGraph), gizli bilgi taramasından sonra herkese açık.
 - [x] WSL'deki temiz kurulum klasörü silindi.

@@ -20,6 +20,7 @@ TLS 1.3, DoH ve QUIC trafiğinde yavaş veri sızıntısını, içeriği açmada
 | 4 | [`faz4_raporu.md`](reports/faz4_raporu.md) | Tamam (P0-P7). A modeli istisnayla kabul edilip donduruldu; GNN A'yı geçmedi; yeni veride olay recall'u hedefi tutmadı |
 | 5 | [`faz5_raporu.md`](reports/faz5_raporu.md) | Ölçümler tamam; kaçınma ve hız hedefleri tutmadı |
 | Final | [`final_raporu.md`](reports/final_raporu.md) | Bütün fazların özeti ve sınırlar |
+| Genel | [**PDF**](reports/ExfilGraph_Genel_Rapor.pdf) · [kaynak](reports/genel_rapor.md) | Makale biçiminde genel rapor |
 
 ## Eldeki kanıt ve sınırları
 
