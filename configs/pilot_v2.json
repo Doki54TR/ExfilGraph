@@ -1,0 +1,9 @@
+{
+ "ad": "pilot_v2b",
+ "senaryo": "v2",
+ "sure_s": 3600,
+ "yavaslik": 15,
+ "kosular": [
+  {"ad": "pilot_v2b_01", "tohum": 1901, "bolme": "pilot", "sizinti": true}
+ ]
+}

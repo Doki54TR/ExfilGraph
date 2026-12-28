@@ -1,0 +1,296 @@
+{
+ "uyari": null,
+ "bolme": "train",
+ "kosular": [
+  "kosu_01",
+  "kosu_02",
+  "kosu_03",
+  "kosu_04",
+  "kosu_05",
+  "kosu_06"
+ ],
+ "eksik_kosular": [],
+ "duzey": "pair",
+ "pencere_s": 300,
+ "gecmis_pencere": 12,
+ "kenar": 30380,
+ "pozitif": 342,
+ "etiketler": {
+  "benign_web": 14737,
+  "benign_telemetri": 5256,
+  "benign_doh": 5137,
+  "benign_video": 3603,
+  "benign_yedekleme": 1033,
+  "benign_kisisel_senkron": 272,
+  "benign_doh+exfil_doh": 119,
+  "exfil_tls": 115,
+  "exfil_quic": 108
+ },
+ "seyrelme": {
+  "kosu_01": {
+   "pair": {
+    "kenar": 5286,
+    "pozitif": 65,
+    "karisik": 29
+   },
+   "channel": {
+    "kenar": 5286,
+    "pozitif": 65,
+    "karisik": 29
+   },
+   "session": {
+    "kenar": 9252,
+    "pozitif": 69,
+    "karisik": 0
+   }
+  },
+  "kosu_02": {
+   "pair": {
+    "kenar": 5074,
+    "pozitif": 61,
+    "karisik": 23
+   },
+   "channel": {
+    "kenar": 5074,
+    "pozitif": 61,
+    "karisik": 23
+   },
+   "session": {
+    "kenar": 9053,
+    "pozitif": 65,
+    "karisik": 0
+   }
+  },
+  "kosu_03": {
+   "pair": {
+    "kenar": 5117,
+    "pozitif": 60,
+    "karisik": 17
+   },
+   "channel": {
+    "kenar": 5117,
+    "pozitif": 60,
+    "karisik": 17
+   },
+   "session": {
+    "kenar": 8993,
+    "pozitif": 65,
+    "karisik": 0
+   }
+  },
+  "kosu_04": {
+   "pair": {
+    "kenar": 5169,
+    "pozitif": 80,
+    "karisik": 22
+   },
+   "channel": {
+    "kenar": 5169,
+    "pozitif": 80,
+    "karisik": 22
+   },
+   "session": {
+    "kenar": 9020,
+    "pozitif": 85,
+    "karisik": 0
+   }
+  },
+  "kosu_05": {
+   "pair": {
+    "kenar": 4921,
+    "pozitif": 76,
+    "karisik": 28
+   },
+   "channel": {
+    "kenar": 4921,
+    "pozitif": 76,
+    "karisik": 28
+   },
+   "session": {
+    "kenar": 8752,
+    "pozitif": 83,
+    "karisik": 0
+   }
+  },
+  "kosu_06": {
+   "pair": {
+    "kenar": 4813,
+    "pozitif": 0,
+    "karisik": 0
+   },
+   "channel": {
+    "kenar": 4813,
+    "pozitif": 0,
+    "karisik": 0
+   },
+   "session": {
+    "kenar": 8610,
+    "pozitif": 0,
+    "karisik": 0
+   }
+  }
+ },
+ "sabit_oznitelikler": [
+  "ch_other"
+ ],
+ "yuksek_korelasyon": [
+  {
+   "a": "bytes_up",
+   "b": "rate_up",
+   "rho": 1.0
+  },
+  {
+   "a": "edge_age",
+   "b": "dst_age",
+   "rho": 0.999
+  },
+  {
+   "a": "iat_mean",
+   "b": "iat_std",
+   "rho": 0.988
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_down",
+   "rho": 0.982
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_up",
+   "rho": 0.981
+  },
+  {
+   "a": "pkts_up",
+   "b": "rate_up",
+   "rho": 0.981
+  },
+  {
+   "a": "pkts_up",
+   "b": "pkts_down",
+   "rho": 0.973
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "size_up_mean",
+   "rho": 0.947
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_down",
+   "rho": 0.94
+  },
+  {
+   "a": "pkts_down",
+   "b": "rate_up",
+   "rho": 0.94
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_up",
+   "rho": 0.923
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "dst_uplink_ratio",
+   "rho": 0.918
+  },
+  {
+   "a": "in_degree",
+   "b": "top_host_share",
+   "rho": -0.903
+  }
+ ],
+ "olcekleyici": {
+  "split": "train",
+  "center": {
+   "n_sessions": 0.6931471805599453,
+   "bytes_up": 9.723044202061928,
+   "bytes_down": 12.307258710215375,
+   "uplink_ratio": 0.05820406194201347,
+   "pkts_up": 5.14166355650266,
+   "pkts_down": 5.198497031265826,
+   "size_up_mean": 4.59539490997312,
+   "size_up_std": 4.992220225938425,
+   "size_down_mean": 7.109924000054676,
+   "size_down_std": 5.671594682188027,
+   "iat_mean": 0.028186018788725956,
+   "iat_std": 0.23314395086272935,
+   "session_dur_mean": 2.539721070417646,
+   "active_span": 4.772689603721705,
+   "rate_up": 4.037009634529716,
+   "n_bursts": 2.0794415416798357,
+   "periodicity": 0.36714866195082607,
+   "is_new_edge": 0.0,
+   "edge_age": 3.58351893845611,
+   "hist_bytes_up": 13.064999059790445,
+   "hist_presence": 0.556287997842748,
+   "ch_tls": 0.6931471805599453,
+   "ch_doh": 0.0,
+   "ch_quic": 0.0,
+   "ch_other": 0.0,
+   "long_n_bursts": 4.143134726391533,
+   "long_periodicity": 0.0,
+   "long_interval": 1.386711744935153,
+   "long_bytes_up": 12.076319817266072,
+   "long_presence": 0.6061358035703156,
+   "long_trend": 0.014633098579752835,
+   "out_degree": 1.9459101490553132,
+   "new_dst": 0.0,
+   "dst_entropy": 1.0400177712145076,
+   "host_bytes_up": 12.218332189285862,
+   "host_uplink_ratio": 0.05863788217662968,
+   "host_sessions": 2.3978952727983707,
+   "up_vs_history": 0.06609546402589163,
+   "in_degree": 1.791759469228055,
+   "dst_bytes_up": 11.417680282811526,
+   "dst_uplink_ratio": 0.0554916147683327,
+   "top_host_share": 0.26174976822983165,
+   "dst_age": 3.58351893845611
+  },
+  "scale": {
+   "n_sessions": 0.4054651081081645,
+   "bytes_up": 1.5802451954166603,
+   "bytes_down": 3.9283232641974077,
+   "uplink_ratio": 0.31493831299619696,
+   "pkts_up": 1.814574146994227,
+   "pkts_down": 2.2412161466177536,
+   "size_up_mean": 0.29265454162043536,
+   "size_up_std": 0.7380444874969161,
+   "size_down_mean": 1.7409047453905355,
+   "size_down_std": 0.41677638299767317,
+   "iat_mean": 0.24644091220085915,
+   "iat_std": 0.34020939062000066,
+   "session_dur_mean": 1.1768403486845962,
+   "active_span": 2.7393407070107503,
+   "rate_up": 1.5494360317470472,
+   "n_bursts": 0.9555114450274365,
+   "periodicity": 0.594760618242211,
+   "is_new_edge": 0.09266272000945121,
+   "edge_age": 1.09861228866811,
+   "hist_bytes_up": 1.7647861254134316,
+   "hist_presence": 0.18759861389479837,
+   "ch_tls": 0.6931471805599453,
+   "ch_doh": 0.2621861595589631,
+   "ch_quic": 0.23120094055964255,
+   "ch_other": 1.0,
+   "long_n_bursts": 0.6372667221654886,
+   "long_periodicity": 0.2618734469395179,
+   "long_interval": 0.5704793270440798,
+   "long_bytes_up": 1.003766106939274,
+   "long_presence": 0.18232155679395468,
+   "long_trend": 0.31442734961981783,
+   "out_degree": 0.2876820724517808,
+   "new_dst": 0.23263327744515047,
+   "dst_entropy": 0.2969236254055567,
+   "host_bytes_up": 1.212659648421738,
+   "host_uplink_ratio": 0.02273420843233244,
+   "host_sessions": 0.26236426446749084,
+   "up_vs_history": 0.7751359124922874,
+   "in_degree": 0.47000362924573547,
+   "dst_bytes_up": 1.1749780724865122,
+   "dst_uplink_ratio": 0.30758547450569784,
+   "top_host_share": 0.14696840495990487,
+   "dst_age": 1.1169614273363067
+  }
+ }
+}

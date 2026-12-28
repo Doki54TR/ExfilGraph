@@ -1,0 +1,89 @@
+# ExfilGraph etiket normalizasyonu - makine okunur eşleme.
+# Gerekçeler: docs/01_etiket_normalizasyonu.md | Biçim denetimi: configs/etiket_esleme.schema.json
+# Kurallar sırayla denenir, İLK eşleşen kazanır. Eşleşmeyen etiket HATA verir (sessizce BENIGN sayılmaz).
+surum: "1.0"
+
+seviye1:            # Makale Bölüm 3.2 ve Tablo 2
+  RECON: Reconnaissance and Scanning
+  INTRUSION: Intrusion and Exploitation
+  C2: Command and Control (C2) Communication
+  EXFIL: Data Exfiltration
+  DOS: Disruption and Denial of Service
+ek_siniflar:
+  BENIGN: Doğrulanmış zararsız trafik (makalenin 5 amacından biri değildir)
+  GENERIC_MALICIOUS: Amacı belirlenemeyen zararlı trafik (makale Bölüm 4.2.4)
+  UNLABELED: Arka plan / doğrulanmamış trafik (BENIGN sayılmaz)
+
+# hedef: 1 = kesin sızıntı, 0 = sızıntı değil, null = ana ikili görevde kullanma
+# dogrulama: gercek_dosya = etiket dizgeleri indirilen dosyada görüldü; belge = yalnızca kaynak belgeden
+veri_setleri:
+  sim:
+    dogrulama: gercek_dosya
+    alan: etiket
+    kurallar:
+      - {desen: '^exfil_(tls|doh|quic)$', seviye1: [EXFIL], guven: yuksek, hedef: 1}
+      - {desen: '^benign_[a-z_]+$', seviye1: [BENIGN], guven: yuksek, hedef: 0}
+
+  ufu_doh_exf:
+    dogrulama: gercek_dosya
+    alan: label
+    kurallar:
+      - {desen: '^Exfiltration$', seviye1: [EXFIL], guven: yuksek, hedef: 1}
+      - {desen: '^Benign$', seviye1: [BENIGN], guven: yuksek, hedef: 0}
+
+  ctu13:
+    dogrulama: gercek_dosya     # yalnızca Senaryo 11
+    alan: Label
+    kurallar:
+      - {desen: '^flow=From-Botnet-.*ICMP', seviye1: [DOS], guven: orta, hedef: 0, not: "Senaryo 11 README: ICMP DoS"}
+      - {desen: '^flow=From-Botnet-', seviye1: [C2], guven: orta, hedef: 0, not: "Makale Tablo 10: CTU-13 -> C2"}
+      - {desen: '^flow=To-Botnet-', seviye1: [UNLABELED], guven: dusuk, hedef: null, not: "README: tek başına zararlı sayılmamalı"}
+      - {desen: '^flow=(From-)?Normal-', seviye1: [BENIGN], guven: orta, hedef: 0}
+      - {desen: '^flow=To-Normal-', seviye1: [UNLABELED], guven: dusuk, hedef: null}
+      - {desen: '^flow=((From|To)-)?Background', seviye1: [UNLABELED], guven: dusuk, hedef: null}
+
+  bot_iot:
+    dogrulama: belge
+    alan: "category/subcategory"
+    kurallar:
+      - {desen: '^Theft/Data[_ ]Exfiltration$', seviye1: [EXFIL], guven: orta, hedef: 1, not: "Meterpreter reverse TCP; TLS 1.3/DoH/QUIC değil"}
+      - {desen: '^Theft/Keylogging$', seviye1: [EXFIL, INTRUSION], guven: dusuk, hedef: null, not: "Toplama + indirme karışık"}
+      - {desen: '^DDoS/', seviye1: [DOS], guven: yuksek, hedef: 0}
+      - {desen: '^DoS/', seviye1: [DOS], guven: yuksek, hedef: 0}
+      - {desen: '^Reconnaissance/', seviye1: [RECON], guven: yuksek, hedef: 0}
+      - {desen: '^Normal/', seviye1: [BENIGN], guven: orta, hedef: 0}
+
+  cira_cic_dohbrw2020:
+    dogrulama: belge
+    alan: Label
+    kurallar:
+      - {desen: '^Malicious(-DoH)?$', seviye1: [C2, EXFIL], guven: dusuk, hedef: null, not: "Genel DNS tüneli; makale P18: C2 + 'potential' exfiltration"}
+      - {desen: '^Benign(-DoH)?$', seviye1: [BENIGN], guven: orta, hedef: 0}
+      - {desen: '^Non-?DoH$', seviye1: [BENIGN], guven: orta, hedef: 0}
+
+  cicids2017:
+    dogrulama: belge
+    alan: Label
+    kurallar:
+      - {desen: '^BENIGN$', seviye1: [BENIGN], guven: orta, hedef: 0}
+      - {desen: '^Bot$', seviye1: [C2], guven: orta, hedef: 0}
+      - {desen: '^(DDoS|DoS .+)$', seviye1: [DOS], guven: yuksek, hedef: 0}
+      - {desen: '^PortScan$', seviye1: [RECON], guven: yuksek, hedef: 0}
+      - {desen: '^(FTP|SSH)-Patator$', seviye1: [INTRUSION], guven: yuksek, hedef: 0}
+      - {desen: '^Web Attack', seviye1: [INTRUSION], guven: yuksek, hedef: 0}
+      - {desen: '^Heartbleed$', seviye1: [INTRUSION], guven: orta, hedef: 0}
+      - {desen: '^Infiltration$', seviye1: [INTRUSION], guven: orta, hedef: 0, not: "Dropbox'tan zararlı dosya İNDİRME; sızıntı değil"}
+
+  unsw_nb15:
+    dogrulama: belge
+    alan: attack_cat
+    kurallar:
+      - {desen: '^(Normal)?$', seviye1: [BENIGN], guven: orta, hedef: 0}
+      - {desen: '^DoS$', seviye1: [DOS], guven: yuksek, hedef: 0}
+      - {desen: '^Reconnaissance$', seviye1: [RECON], guven: yuksek, hedef: 0}
+      - {desen: '^(Exploits|Shellcode)$', seviye1: [INTRUSION], guven: yuksek, hedef: 0}
+      - {desen: '^Backdoors?$', seviye1: [C2], guven: orta, hedef: 0, not: "Makale 4.2.1: Backdoor Communication ~ C2"}
+      - {desen: '^Worms$', seviye1: [INTRUSION], guven: dusuk, hedef: 0}
+      - {desen: '^Analysis$', seviye1: [RECON, INTRUSION], guven: dusuk, hedef: 0}
+      - {desen: '^Fuzzers$', seviye1: [RECON, DOS], guven: dusuk, hedef: 0}
+      - {desen: '^Generic$', seviye1: [GENERIC_MALICIOUS], guven: dusuk, hedef: null}

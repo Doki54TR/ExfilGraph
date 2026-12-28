@@ -1,0 +1,33 @@
+{
+ "model": {
+  "reports/faz4/p6_agaclar.ubj": "dc5d1eb6eccd9dc07d04a97d2a475740ff599822e1546b57ca7ddd7db9b31064",
+  "reports/faz4/p6_model.json": "efe0ea51414bc1d24c136149155a67c6711032af49fcfe6c47351c4471c421c4",
+  "reports/faz4/p6_karar.json": "fb773ebd7561d85afb2ea33cd3586123ba50349e0b7be5a824b520af24c704a2",
+  "reports/faz4/p6_skorlar.parquet": "f87f0f1a77acdef944e6f07d003bf099fd76b232b807f543d68ae781f1727171"
+ },
+ "girdi": {
+  "data/processed/faz2/v2_train_01_session_300_12_16afa2abf54a.parquet": "418722e8b8901c610e59f4e1291d52f266f8dd505ec5a674053380e0ffd26b82",
+  "data/processed/faz2/v2_train_02_session_300_12_176184c45d2c.parquet": "6a052f6f6d6f5914d23b01e7a7b08d3c1c2eeb38609109b8ea596c447226e4d9",
+  "data/processed/faz2/v2_train_03_session_300_12_1f3c17d64ef5.parquet": "2eaf4d99d01456e1d13ded1fc77e8ebfc02c8ee9f9e39d86a75dc4948a920ef9",
+  "data/processed/faz2/v2_train_04_session_300_12_0ef36dd8806e.parquet": "4186992bd735e45720205de3448dfcdad7f2f083925094d1334f82312872605e",
+  "data/processed/faz2/v2_train_05_session_300_12_4355033f0641.parquet": "18ef26af90fb381c2d36a30c54a53bd2de6d48409d9bd667ebfd828f22cb594d",
+  "data/processed/faz2/v2_train_06_session_300_12_e6b858dc1117.parquet": "6f330b7d5a5a172461224189e647773cd50d6e31db748fa61c3e79b434ea3547",
+  "data/processed/faz2/v2_val_01_session_300_12_c74cf487398b.parquet": "5942f48f0a52da4008ff25f19e9e1f2f5d377ea3b722dd02ddbb954e7f4a5d90",
+  "data/processed/faz2/v2_val_02_session_300_12_8d0b7f98480e.parquet": "d186a9eaef7540beacaea81e2c39ed73ae27064771a1b6dfce2d44a042cf3fde",
+  "data/processed/faz2/v2_val_03_session_300_12_a98dfc6e64e4.parquet": "db379e85814dd638abba23a5b3659fe1b8e979b42ffb16487660faab22f8cfd1",
+  "data/processed/faz2/v2_val_04_session_300_12_71d9782029fe.parquet": "f4aec1ac5b0aa87a2b4f89378c5ceb8445fa8b9ba6e5e4e82d86810eae964f3a"
+ },
+ "kod": {
+  "src/exfilgraph/analysis.py": "f121b665e6f6e802bab934000290e44df74fa1578e9a4cf8a150f0a600c01db3",
+  "src/exfilgraph/birikim.py": "3ab7023058f093e4b4e53235cbd4efc3217693fdd04bbaaf18551bdcbf1c023f",
+  "src/exfilgraph/dataset.py": "15fd555336f4bc1ed0388edfe297b1092f669c92b56cf6f782844fa5f6e5a89e",
+  "src/exfilgraph/donmus.py": "fe9b5c73e2da549030484a2c856156800ff684c4ea2685a66f5bea33ad4ccecc",
+  "src/exfilgraph/faz4.py": "fbde4af28a6590c4d1547c3ab9e0aa97a1e4ea842e14ed0b07e59a14bfcb1a7b",
+  "src/exfilgraph/history.py": "e73bddc23dc818d48d82aff218614d06aacc56ecbbca5278f137a3bf8448033a",
+  "src/exfilgraph/metrics.py": "30c993e2c97f891631373a30b3c8cc11bfc5f5ea298347bd0920732674735d18",
+  "scripts/faz4_p1.py": "21acc402749e47252ae664c4274a5d5cf2fcd9061802f3abd37f5a4e051e92a5",
+  "scripts/faz4_p2.py": "7c617c9d60bd011dc2a689a97e991735c29b35ef425cae3208d5d9ad27403d06",
+  "scripts/faz4_p3.py": "53dcc220fcf4f0e9f6e37ddb20bae3508c0398a6ce33f6c6870553d0f16ad5a7",
+  "scripts/faz4_p6.py": "f13f151157b7c027441a6e822247e39bc4ee2da07eb9bc8131b616500f86a64c"
+ }
+}

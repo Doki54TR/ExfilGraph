@@ -1,0 +1,38 @@
+{
+ "ad": "havuz_v2_p7",
+ "senaryo": "v2",
+ "sure_s": 3600,
+ "yavaslik": 15,
+ "onerilen_paralel": 2,
+ "notlar": [
+  "'onerilen_paralel' ve 'notlar' yalnızca bilgidir; üretici okumaz. Komut: sim/baslat.ps1 configs/havuz_v2_p7_dogrulama.json -Paralel 2",
+  "Faz 4 P7: donmuş A modelinin tek seferlik doğrulaması (docs/06_faz4_plani.md, bölüm 13). Eğitimde, seçimde ve eşikte kullanılamaz.",
+  "Senaryo ve hız havuz_v2_2s ile aynıdır; yalnızca süre 2 saatten 1 saate iner. Tohumlar (1401-1424) yenidir."
+ ],
+ "kosular": [
+  {"ad": "p7_01", "tohum": 1401, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_02", "tohum": 1402, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_03", "tohum": 1403, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_04", "tohum": 1404, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_05", "tohum": 1405, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_06", "tohum": 1406, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_07", "tohum": 1407, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_08", "tohum": 1408, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_09", "tohum": 1409, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_10", "tohum": 1410, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_11", "tohum": 1411, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_12", "tohum": 1412, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_13", "tohum": 1413, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_14", "tohum": 1414, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_15", "tohum": 1415, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_16", "tohum": 1416, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_17", "tohum": 1417, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_18", "tohum": 1418, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_19", "tohum": 1419, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_20", "tohum": 1420, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_21", "tohum": 1421, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_22", "tohum": 1422, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_23", "tohum": 1423, "bolme": "dogrulama", "sizinti": true},
+  {"ad": "p7_24", "tohum": 1424, "bolme": "dogrulama", "sizinti": true}
+ ]
+}

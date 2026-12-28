@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/interim/
+data/processed/
+data/synthetic/
+# Teslim kapsamı dışı: docs/08_veri_ve_kapsam.md
+data/
+A Survey of AI-Based Encrypted Traffic Detection*.pdf

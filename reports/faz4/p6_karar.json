@@ -1,0 +1,109 @@
+{
+ "protokol": "docs/06_faz4_plani.md, bölüm 11",
+ "model": "A: XGBoost session, 200 ağaç, periyodiklik ve DoH süresi yok, skor birikimi",
+ "kabul": "P3 ölçütü sağlanmadı; istisnayla kabul (bölüm 9)",
+ "kosular": [
+  "v2_train_01",
+  "v2_train_02",
+  "v2_train_03",
+  "v2_train_04",
+  "v2_train_05",
+  "v2_train_06",
+  "v2_val_01",
+  "v2_val_02",
+  "v2_val_03",
+  "v2_val_04"
+ ],
+ "kenar": 23531,
+ "pozitif": 232,
+ "tohum": 0,
+ "agac": 200,
+ "fpr_butcesi": 0.0005,
+ "alfa": 0.75,
+ "esik": 0.8177794814109802,
+ "ozellik": [
+  "bytes_up",
+  "bytes_down",
+  "uplink_ratio",
+  "size_up_std",
+  "size_down_mean",
+  "size_down_std",
+  "iat_std",
+  "n_bursts",
+  "edge_age",
+  "ch_tls",
+  "ch_doh",
+  "ch_quic",
+  "long_n_bursts",
+  "long_interval",
+  "long_bytes_up",
+  "long_presence",
+  "out_degree",
+  "new_dst",
+  "dst_entropy",
+  "host_bytes_up",
+  "host_uplink_ratio",
+  "host_sessions",
+  "up_vs_history",
+  "in_degree",
+  "dst_bytes_up",
+  "dst_uplink_ratio",
+  "dst_age",
+  "size_up_std__dolu",
+  "size_down_mean__dolu",
+  "size_down_std__dolu",
+  "iat_std__dolu",
+  "long_interval__dolu",
+  "up_vs_history__dolu"
+ ],
+ "secim": {
+  "max_depth": 5,
+  "min_child_weight": 1,
+  "agac": 200,
+  "ic_agac": [
+   200,
+   200,
+   200
+  ],
+  "ic_ap": 0.9035292095058501,
+  "alfa": 0.75,
+  "alfa_ic_ap": {
+   "0.0": 0.9035292095058501,
+   "0.25": 0.926018994004608,
+   "0.5": 0.9400072538724852,
+   "0.75": 0.9459052152247739
+  },
+  "gruplar": [
+   [
+    "v2_train_01",
+    "v2_train_04",
+    "v2_val_02",
+    "v2_train_06"
+   ],
+   [
+    "v2_train_02",
+    "v2_train_05",
+    "v2_val_03"
+   ],
+   [
+    "v2_train_03",
+    "v2_val_01",
+    "v2_val_04"
+   ]
+  ],
+  "ic_negatif": 23299,
+  "ic_yanlis_alarm": 11
+ },
+ "p3_yineleme": "10/10 koşu birebir",
+ "egitim_ici_alarm": {
+  "sizinti": 232,
+  "zararsiz": 0,
+  "uyari": "Model bu koşuları eğitimde gördü; başarı ölçüsü değildir."
+ },
+ "surumler": {
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "xgboost": "3.4.1"
+ }
+}

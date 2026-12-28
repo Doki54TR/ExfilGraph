@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["surum", "seviye1", "ek_siniflar", "veri_setleri"],
+  "properties": {
+    "seviye1": {"type": "object", "required": ["RECON", "INTRUSION", "C2", "EXFIL", "DOS"], "minProperties": 5, "maxProperties": 5},
+    "veri_setleri": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["dogrulama", "alan", "kurallar"],
+        "additionalProperties": false,
+        "properties": {
+          "dogrulama": {"enum": ["gercek_dosya", "belge"]},
+          "alan": {"type": "string"},
+          "kurallar": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["desen", "seviye1", "guven", "hedef"],
+              "additionalProperties": false,
+              "properties": {
+                "desen": {"type": "string", "format": "regex"},
+                "seviye1": {"type": "array", "minItems": 1, "uniqueItems": true,
+                  "items": {"enum": ["RECON", "INTRUSION", "C2", "EXFIL", "DOS", "BENIGN", "GENERIC_MALICIOUS", "UNLABELED"]}},
+                "guven": {"enum": ["yuksek", "orta", "dusuk"]},
+                "hedef": {"enum": [0, 1, null]},
+                "not": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

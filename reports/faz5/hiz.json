@@ -1,0 +1,56 @@
+{
+ "ortam": {
+  "islemci": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "sistem": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "is_parcacigi": 1,
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "xgboost": "3.4.1"
+ },
+ "veri": {
+  "kosu": 8,
+  "akis_dilimi": 9431,
+  "pencere": 104,
+  "kenar": 9431,
+  "cikarim_tekrari": 20
+ },
+ "cikarim_ms": {
+  "aciklama": "ölçekleme + ağaçlar + skor birikimi; 1 saatlik tablonun tamamı",
+  "medyan": 85.19356900012554,
+  "p95": 184.95510070010818,
+  "en_cok": 234.8840529998597,
+  "olcum": 160
+ },
+ "ozellik_ms": {
+  "aciklama": "akış tablosundan özellikler; 1 saatlik geçmişin tamamı",
+  "medyan": 24674.16278350004,
+  "p95": 37685.740311450114,
+  "en_cok": 38757.995003000135,
+  "olcum": 8
+ },
+ "uctan_uca_ms": {
+  "aciklama": "özellik + çıkarım; yeni pencerede bütün geçmiş baştan hesaplanırsa gecikme",
+  "medyan": 24781.483513750118,
+  "p95": 37794.97499417513,
+  "en_cok": 38838.07491200014,
+  "olcum": 8
+ },
+ "pencere_basina_ms": {
+  "aciklama": "toplu işlemede ortalama",
+  "deger": 2096.688362317311
+ },
+ "akis_dilimi_saniye": 43.25043909122841,
+ "pcap_okuma": {
+  "kosu": 6,
+  "paket": 3464749,
+  "paket_saniye": 158128.02985561246,
+  "akis_dilimi_saniye": 320.9797979520371,
+  "saniye_kosu_basina": 3.651839380999983
+ },
+ "bellek_en_cok_mib": 635.83203125,
+ "hedef_50ms": {
+  "cikarim": false,
+  "uctan_uca": false
+ }
+}

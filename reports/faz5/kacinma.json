@@ -1,0 +1,646 @@
+{
+ "uyari": "Kayıtlı akış tablolarında yaklaşık duyarlılık testi; kesin kanıt değildir. P7 görülmüş veridir.",
+ "protokol": "reports/faz5_raporu.md, bölüm 1",
+ "esik": 0.8177794814109802,
+ "kosu": 24,
+ "tohumlar": [
+  0,
+  1,
+  2
+ ],
+ "kollar": {
+  "bozmasiz": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 0,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    63
+   ],
+   "olay_kaybi": 0.0,
+   "kayip_5_altinda": true,
+   "recall": 0.7091503267973857,
+   "ap": 0.9107536850926513,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     21
+    ],
+    "exfil_quic": [
+     18
+    ],
+    "exfil_doh": [
+     24
+    ]
+   },
+   "kenar": [
+    306
+   ]
+  },
+  "kontrol_yeniden_kurma": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 0,
+   "titresim_sn": 0,
+   "olay": 72,
+   "olay_yakalanan": [
+    63,
+    63,
+    63
+   ],
+   "olay_kaybi": 0.0,
+   "kayip_5_altinda": true,
+   "recall": 0.7058823529411765,
+   "ap": 0.9100885297461002,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     21,
+     21,
+     21
+    ],
+    "exfil_quic": [
+     18,
+     18,
+     18
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_giden_100": {
+   "dolgu_giden": 100,
+   "dolgu_gelen": 0,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    65,
+    65,
+    65
+   ],
+   "olay_kaybi": -0.031746031746031855,
+   "kayip_5_altinda": true,
+   "recall": 0.7113289760348583,
+   "ap": 0.91204956400722,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     22,
+     22,
+     22
+    ],
+    "exfil_quic": [
+     19,
+     19,
+     19
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_giden_300": {
+   "dolgu_giden": 300,
+   "dolgu_gelen": 0,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    63,
+    63,
+    64
+   ],
+   "olay_kaybi": -0.005291005291005346,
+   "kayip_5_altinda": true,
+   "recall": 0.690631808278867,
+   "ap": 0.9068443037425213,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     23,
+     23,
+     23
+    ],
+    "exfil_quic": [
+     16,
+     16,
+     17
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_giden_600": {
+   "dolgu_giden": 600,
+   "dolgu_gelen": 0,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    62,
+    63,
+    62
+   ],
+   "olay_kaybi": 0.010582010582010581,
+   "kayip_5_altinda": true,
+   "recall": 0.6732026143790849,
+   "ap": 0.9011698340811146,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     23,
+     23,
+     23
+    ],
+    "exfil_quic": [
+     15,
+     16,
+     15
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_gelen_100": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 100,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    30,
+    27,
+    27
+   ],
+   "olay_kaybi": 0.5555555555555556,
+   "kayip_5_altinda": false,
+   "recall": 0.3801742919389978,
+   "ap": 0.6289243234303672,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     3,
+     2,
+     2
+    ],
+    "exfil_quic": [
+     3,
+     1,
+     1
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_gelen_300": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 300,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    27,
+    27,
+    27
+   ],
+   "olay_kaybi": 0.5714285714285714,
+   "kayip_5_altinda": false,
+   "recall": 0.3703703703703704,
+   "ap": 0.5793956101414545,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     2,
+     2,
+     2
+    ],
+    "exfil_quic": [
+     1,
+     1,
+     1
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_gelen_600": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 600,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    30,
+    30,
+    31
+   ],
+   "olay_kaybi": 0.5185185185185186,
+   "kayip_5_altinda": false,
+   "recall": 0.377995642701525,
+   "ap": 0.5867335023164109,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     5,
+     4,
+     5
+    ],
+    "exfil_quic": [
+     1,
+     2,
+     2
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_iki_yon_100": {
+   "dolgu_giden": 100,
+   "dolgu_gelen": 100,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    28,
+    27,
+    26
+   ],
+   "olay_kaybi": 0.5714285714285714,
+   "kayip_5_altinda": false,
+   "recall": 0.3769063180827887,
+   "ap": 0.638147554511328,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     2,
+     2,
+     1
+    ],
+    "exfil_quic": [
+     2,
+     1,
+     1
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_iki_yon_300": {
+   "dolgu_giden": 300,
+   "dolgu_gelen": 300,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    26,
+    26,
+    27
+   ],
+   "olay_kaybi": 0.5820105820105821,
+   "kayip_5_altinda": false,
+   "recall": 0.36492374727668847,
+   "ap": 0.5646034199078654,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     1,
+     1,
+     2
+    ],
+    "exfil_quic": [
+     1,
+     1,
+     1
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "dolgu_iki_yon_600": {
+   "dolgu_giden": 600,
+   "dolgu_gelen": 600,
+   "titresim_sn": null,
+   "olay": 72,
+   "olay_yakalanan": [
+    27,
+    26,
+    27
+   ],
+   "olay_kaybi": 0.5767195767195767,
+   "kayip_5_altinda": false,
+   "recall": 0.34640522875816987,
+   "ap": 0.5605933871057874,
+   "fpr": 0.0004649665581744698,
+   "yanlis_alarm": [
+    13,
+    13,
+    13
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     3,
+     1,
+     2
+    ],
+    "exfil_quic": [
+     0,
+     1,
+     1
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    306,
+    306,
+    306
+   ]
+  },
+  "titresim_30": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 0,
+   "titresim_sn": 30,
+   "olay": 72,
+   "olay_yakalanan": [
+    64,
+    62,
+    61
+   ],
+   "olay_kaybi": 0.010582010582010581,
+   "kayip_5_altinda": true,
+   "recall": 0.6708990346628191,
+   "ap": 0.8778873712091618,
+   "fpr": 0.0005126852879684431,
+   "yanlis_alarm": [
+    14,
+    14,
+    15
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     22,
+     22,
+     21
+    ],
+    "exfil_quic": [
+     18,
+     16,
+     16
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    313,
+    313,
+    310
+   ]
+  },
+  "titresim_120": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 0,
+   "titresim_sn": 120,
+   "olay": 72,
+   "olay_yakalanan": [
+    56,
+    52,
+    57
+   ],
+   "olay_kaybi": 0.12698412698412698,
+   "kayip_5_altinda": false,
+   "recall": 0.5730929487179487,
+   "ap": 0.8369094468177559,
+   "fpr": 0.0005604914676617315,
+   "yanlis_alarm": [
+    16,
+    16,
+    15
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     18,
+     17,
+     18
+    ],
+    "exfil_quic": [
+     14,
+     11,
+     15
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    320,
+    320,
+    325
+   ]
+  },
+  "titresim_300": {
+   "dolgu_giden": 0,
+   "dolgu_gelen": 0,
+   "titresim_sn": 300,
+   "olay": 72,
+   "olay_yakalanan": [
+    57,
+    51,
+    55
+   ],
+   "olay_kaybi": 0.13756613756613756,
+   "kayip_5_altinda": false,
+   "recall": 0.5672713283169694,
+   "ap": 0.8267549221079115,
+   "fpr": 0.0006560343565741464,
+   "yanlis_alarm": [
+    19,
+    17,
+    19
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     18,
+     14,
+     17
+    ],
+    "exfil_quic": [
+     15,
+     13,
+     14
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    343,
+    353,
+    341
+   ]
+  },
+  "birlikte_300_120": {
+   "dolgu_giden": 300,
+   "dolgu_gelen": 300,
+   "titresim_sn": 120,
+   "olay": 72,
+   "olay_yakalanan": [
+    26,
+    24,
+    27
+   ],
+   "olay_kaybi": 0.5925925925925926,
+   "kayip_5_altinda": false,
+   "recall": 0.370452836453481,
+   "ap": 0.5669177475818278,
+   "fpr": 0.0005724077157866388,
+   "yanlis_alarm": [
+    15,
+    16,
+    17
+   ],
+   "tur_olay": {
+    "exfil_tls": [
+     1,
+     0,
+     3
+    ],
+    "exfil_quic": [
+     1,
+     0,
+     0
+    ],
+    "exfil_doh": [
+     24,
+     24,
+     24
+    ]
+   },
+   "kenar": [
+    319,
+    321,
+    321
+   ]
+  }
+ }
+}

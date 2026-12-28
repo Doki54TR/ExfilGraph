@@ -1,0 +1,10 @@
+{
+ "ad": "duman_v2_2s",
+ "senaryo": "v2",
+ "sure_s": 600,
+ "yavaslik": 15,
+ "notlar": ["Yük ölçümü için 10 dakikalık deneme: havuz_v2_2s ile aynı senaryo ve hız, yalnızca süre ve tohum farklı. Eğitimde ve testte kullanılmaz."],
+ "kosular": [
+  {"ad": "duman_v2_2s_01", "tohum": 1011, "bolme": "duman", "sizinti": true}
+ ]
+}

@@ -1,0 +1,647 @@
+{
+ "protokol": "docs/06_faz4_plani.md, bölüm 13",
+ "model": "reports/faz4/p6_model.json, p6_agaclar.ubj",
+ "esik": 0.8177794814109802,
+ "veri": {
+  "kosu": 24,
+  "sure_s": 3600,
+  "paket": 14531309,
+  "dusen": 0
+ },
+ "surumler": {
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.10.0",
+  "xgboost": "3.4.1"
+ },
+ "hedefler": {
+  "olay_recall": "tutmadı",
+  "fpr": "nokta tahmini hedefte, kanıtlanmadı"
+ },
+ "genel": {
+  "esik": 0.8177794814109802,
+  "kenar": 28265,
+  "pozitif": 306,
+  "tp": 217,
+  "fp": 13,
+  "precision": 0.9434782608695652,
+  "recall": 0.7091503267973857,
+  "recall_ga95": [
+   0.6547734834314096,
+   0.7594248336749341
+  ],
+  "f1": 0.8097014925373135,
+  "auc": 0.9982400700184936,
+  "ap": 0.9107536850926513,
+  "fpr": 0.0004649665581744698,
+  "fpr_ga95": [
+   0.00024759759664065714,
+   0.0007949757269610521
+  ],
+  "cihaz_gun_yanlis_alarm": 1.0833333333333333,
+  "turler": {
+   "exfil_tls": {
+    "kenar": 97,
+    "yakalanan": 59
+   },
+   "exfil_quic": {
+    "kenar": 97,
+    "yakalanan": 47
+   },
+   "exfil_doh": {
+    "kenar": 112,
+    "yakalanan": 111
+   }
+  },
+  "olaylar": {
+   "p7_01/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_02/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_03/exfil_tls": {
+    "kenar": 3,
+    "yakalanan": 2,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_04/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_05/exfil_tls": {
+    "kenar": 2,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_06/exfil_tls": {
+    "kenar": 3,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_07/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_08/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_09/exfil_tls": {
+    "kenar": 3,
+    "yakalanan": 2,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_10/exfil_tls": {
+    "kenar": 3,
+    "yakalanan": 2,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_11/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 2,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_12/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_13/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_14/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_15/exfil_tls": {
+    "kenar": 3,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_16/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 3
+   },
+   "p7_17/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_18/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_19/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_20/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_21/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_22/exfil_tls": {
+    "kenar": 2,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_23/exfil_tls": {
+    "kenar": 5,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_24/exfil_tls": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_01/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_02/exfil_quic": {
+    "kenar": 3,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_03/exfil_quic": {
+    "kenar": 5,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_04/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_05/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_06/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_07/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_08/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_09/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_10/exfil_quic": {
+    "kenar": 3,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_11/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_12/exfil_quic": {
+    "kenar": 5,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_13/exfil_quic": {
+    "kenar": 2,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_14/exfil_quic": {
+    "kenar": 5,
+    "yakalanan": 2,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_15/exfil_quic": {
+    "kenar": 6,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_16/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_17/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_18/exfil_quic": {
+    "kenar": 3,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_19/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 1,
+    "ilk_alarm_pencere": 3
+   },
+   "p7_20/exfil_quic": {
+    "kenar": 3,
+    "yakalanan": 0,
+    "ilk_alarm_pencere": null
+   },
+   "p7_21/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_22/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_23/exfil_quic": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_24/exfil_quic": {
+    "kenar": 6,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 2
+   },
+   "p7_01/exfil_doh": {
+    "kenar": 3,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_02/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_03/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 1
+   },
+   "p7_04/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_05/exfil_doh": {
+    "kenar": 6,
+    "yakalanan": 6,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_06/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_07/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_08/exfil_doh": {
+    "kenar": 3,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_09/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_10/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_11/exfil_doh": {
+    "kenar": 7,
+    "yakalanan": 7,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_12/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_13/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_14/exfil_doh": {
+    "kenar": 6,
+    "yakalanan": 6,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_15/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_16/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_17/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_18/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_19/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_20/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_21/exfil_doh": {
+    "kenar": 5,
+    "yakalanan": 5,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_22/exfil_doh": {
+    "kenar": 6,
+    "yakalanan": 6,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_23/exfil_doh": {
+    "kenar": 3,
+    "yakalanan": 3,
+    "ilk_alarm_pencere": 0
+   },
+   "p7_24/exfil_doh": {
+    "kenar": 4,
+    "yakalanan": 4,
+    "ilk_alarm_pencere": 0
+   }
+  },
+  "olay_yakalanan": 63,
+  "olay": 72,
+  "yanlis_alarm_siniflari": {
+   "benign_cihaz_bulutu": 10,
+   "benign_kisisel_senkron": 3
+  }
+ },
+ "olay_recall_ga95": [
+  0.7759280642567467,
+  0.9412166829434396
+ ],
+ "onyukleme": {
+  "recall_ga95": [
+   0.6531952174809318,
+   0.7596153846153846
+  ],
+  "fpr_ga95": [
+   0.00018057598349489613,
+   0.0007917684872944443
+  ]
+ },
+ "ilk_alarm": {
+  "exfil_tls": {
+   "olay": 24,
+   "yakalanan": 21,
+   "ilk_pencerede": 2,
+   "medyan": 1.0,
+   "en_gec": 3
+  },
+  "exfil_quic": {
+   "olay": 24,
+   "yakalanan": 18,
+   "ilk_pencerede": 1,
+   "medyan": 1.0,
+   "en_gec": 3
+  },
+  "exfil_doh": {
+   "olay": 24,
+   "yakalanan": 24,
+   "ilk_pencerede": 23,
+   "medyan": 0.0,
+   "en_gec": 1
+  }
+ },
+ "zor_negatif": {
+  "log_normal": {
+   "kenar": 595,
+   "yanlis_alarm": 10
+  },
+  "duzenli": {
+   "kenar": 539,
+   "yanlis_alarm": 3
+  },
+  "diger_zararsiz": {
+   "kenar": 26825,
+   "yanlis_alarm": 0
+  }
+ },
+ "yuvarlak_esikte_degisen_karar": 0,
+ "kosular": [
+  {
+   "kosu": "p7_01",
+   "poz": 11,
+   "neg": 1155,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_02",
+   "poz": 12,
+   "neg": 1134,
+   "tp": 7,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_03",
+   "poz": 12,
+   "neg": 1130,
+   "tp": 5,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_04",
+   "poz": 14,
+   "neg": 1233,
+   "tp": 6,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_05",
+   "poz": 12,
+   "neg": 1161,
+   "tp": 7,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_06",
+   "poz": 12,
+   "neg": 1147,
+   "tp": 8,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_07",
+   "poz": 13,
+   "neg": 1221,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_08",
+   "poz": 11,
+   "neg": 1153,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_09",
+   "poz": 12,
+   "neg": 1140,
+   "tp": 7,
+   "fp": 2
+  },
+  {
+   "kosu": "p7_10",
+   "poz": 11,
+   "neg": 1170,
+   "tp": 7,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_11",
+   "poz": 16,
+   "neg": 1158,
+   "tp": 12,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_12",
+   "poz": 15,
+   "neg": 1165,
+   "tp": 13,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_13",
+   "poz": 11,
+   "neg": 1165,
+   "tp": 9,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_14",
+   "poz": 15,
+   "neg": 1101,
+   "tp": 11,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_15",
+   "poz": 14,
+   "neg": 1108,
+   "tp": 13,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_16",
+   "poz": 13,
+   "neg": 1135,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_17",
+   "poz": 13,
+   "neg": 1130,
+   "tp": 8,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_18",
+   "poz": 13,
+   "neg": 1178,
+   "tp": 10,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_19",
+   "poz": 13,
+   "neg": 1224,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_20",
+   "poz": 11,
+   "neg": 1214,
+   "tp": 7,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_21",
+   "poz": 14,
+   "neg": 1185,
+   "tp": 12,
+   "fp": 1
+  },
+  {
+   "kosu": "p7_22",
+   "poz": 12,
+   "neg": 1164,
+   "tp": 10,
+   "fp": 4
+  },
+  {
+   "kosu": "p7_23",
+   "poz": 12,
+   "neg": 1181,
+   "tp": 9,
+   "fp": 0
+  },
+  {
+   "kosu": "p7_24",
+   "poz": 14,
+   "neg": 1207,
+   "tp": 11,
+   "fp": 0
+  }
+ ]
+}

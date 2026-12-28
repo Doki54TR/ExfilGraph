@@ -1,0 +1,134 @@
+{
+ "uyari": "ÖNİZLEME: öznitelik seçimi için kullanılamaz",
+ "bolme": "pilot",
+ "kosular": [
+  "pilot_01"
+ ],
+ "eksik_kosular": [],
+ "duzey": "pair",
+ "pencere_s": 300,
+ "gecmis_pencere": 12,
+ "kenar": 854,
+ "pozitif": 14,
+ "etiketler": {
+  "benign_web": 404,
+  "benign_telemetri": 156,
+  "benign_doh": 150,
+  "benign_video": 102,
+  "benign_yedekleme": 21,
+  "benign_kisisel_senkron": 7,
+  "exfil_quic": 5,
+  "exfil_tls": 5,
+  "benign_doh+exfil_doh": 4
+ },
+ "seyrelme": {
+  "pilot_01": {
+   "pair": {
+    "kenar": 854,
+    "pozitif": 14,
+    "karisik": 4
+   },
+   "channel": {
+    "kenar": 854,
+    "pozitif": 14,
+    "karisik": 4
+   },
+   "session": {
+    "kenar": 1486,
+    "pozitif": 14,
+    "karisik": 0
+   }
+  }
+ },
+ "sabit_oznitelikler": [
+  "ch_other"
+ ],
+ "yuksek_korelasyon": [
+  {
+   "a": "bytes_up",
+   "b": "rate_up",
+   "rho": 1.0
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_down",
+   "rho": 0.986
+  },
+  {
+   "a": "iat_mean",
+   "b": "iat_std",
+   "rho": 0.984
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_up",
+   "rho": 0.983
+  },
+  {
+   "a": "pkts_up",
+   "b": "rate_up",
+   "rho": 0.983
+  },
+  {
+   "a": "edge_age",
+   "b": "dst_age",
+   "rho": 0.983
+  },
+  {
+   "a": "pkts_up",
+   "b": "pkts_down",
+   "rho": 0.982
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_down",
+   "rho": 0.956
+  },
+  {
+   "a": "pkts_down",
+   "b": "rate_up",
+   "rho": 0.956
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "size_up_mean",
+   "rho": 0.947
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_up",
+   "rho": 0.945
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "dst_uplink_ratio",
+   "rho": 0.929
+  },
+  {
+   "a": "hist_bytes_up",
+   "b": "long_bytes_up",
+   "rho": 0.927
+  },
+  {
+   "a": "bytes_up",
+   "b": "bytes_down",
+   "rho": 0.914
+  },
+  {
+   "a": "bytes_down",
+   "b": "rate_up",
+   "rho": 0.914
+  },
+  {
+   "a": "in_degree",
+   "b": "top_host_share",
+   "rho": -0.911
+  },
+  {
+   "a": "size_up_mean",
+   "b": "dst_uplink_ratio",
+   "rho": 0.9
+  }
+ ],
+ "olcekleyici": null
+}

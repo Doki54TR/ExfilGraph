@@ -1,0 +1,161 @@
+{
+ "uyari": "ÖNİZLEME: öznitelik seçimi için kullanılamaz",
+ "bolme": "pilot",
+ "kosular": [
+  "pilot_01"
+ ],
+ "eksik_kosular": [],
+ "duzey": "session",
+ "pencere_s": 300,
+ "gecmis_pencere": 12,
+ "kenar": 1486,
+ "pozitif": 14,
+ "etiketler": {
+  "benign_web": 622,
+  "benign_doh": 525,
+  "benign_telemetri": 156,
+  "benign_video": 135,
+  "benign_yedekleme": 26,
+  "benign_kisisel_senkron": 8,
+  "exfil_quic": 5,
+  "exfil_tls": 5,
+  "exfil_doh": 4
+ },
+ "seyrelme": {
+  "pilot_01": {
+   "pair": {
+    "kenar": 854,
+    "pozitif": 14,
+    "karisik": 4
+   },
+   "channel": {
+    "kenar": 854,
+    "pozitif": 14,
+    "karisik": 4
+   },
+   "session": {
+    "kenar": 1486,
+    "pozitif": 14,
+    "karisik": 0
+   }
+  }
+ },
+ "sabit_oznitelikler": [
+  "n_sessions",
+  "ch_other",
+  "long_presence"
+ ],
+ "yuksek_korelasyon": [
+  {
+   "a": "bytes_up",
+   "b": "rate_up",
+   "rho": 1.0
+  },
+  {
+   "a": "session_dur_mean",
+   "b": "active_span",
+   "rho": 1.0
+  },
+  {
+   "a": "is_new_edge",
+   "b": "hist_presence",
+   "rho": -0.998
+  },
+  {
+   "a": "edge_age",
+   "b": "hist_bytes_up",
+   "rho": 0.998
+  },
+  {
+   "a": "edge_age",
+   "b": "hist_presence",
+   "rho": 0.998
+  },
+  {
+   "a": "periodicity",
+   "b": "long_periodicity",
+   "rho": 0.997
+  },
+  {
+   "a": "is_new_edge",
+   "b": "edge_age",
+   "rho": -0.997
+  },
+  {
+   "a": "is_new_edge",
+   "b": "hist_bytes_up",
+   "rho": -0.997
+  },
+  {
+   "a": "hist_bytes_up",
+   "b": "hist_presence",
+   "rho": 0.995
+  },
+  {
+   "a": "pkts_up",
+   "b": "pkts_down",
+   "rho": 0.992
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_down",
+   "rho": 0.99
+  },
+  {
+   "a": "iat_mean",
+   "b": "iat_std",
+   "rho": 0.987
+  },
+  {
+   "a": "bytes_down",
+   "b": "pkts_up",
+   "rho": 0.973
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_up",
+   "rho": 0.937
+  },
+  {
+   "a": "pkts_up",
+   "b": "rate_up",
+   "rho": 0.937
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "size_up_mean",
+   "rho": 0.927
+  },
+  {
+   "a": "bytes_up",
+   "b": "pkts_down",
+   "rho": 0.926
+  },
+  {
+   "a": "pkts_down",
+   "b": "rate_up",
+   "rho": 0.926
+  },
+  {
+   "a": "bytes_up",
+   "b": "bytes_down",
+   "rho": 0.907
+  },
+  {
+   "a": "bytes_down",
+   "b": "rate_up",
+   "rho": 0.907
+  },
+  {
+   "a": "uplink_ratio",
+   "b": "dst_uplink_ratio",
+   "rho": 0.906
+  },
+  {
+   "a": "in_degree",
+   "b": "top_host_share",
+   "rho": -0.906
+  }
+ ],
+ "olcekleyici": null
+}

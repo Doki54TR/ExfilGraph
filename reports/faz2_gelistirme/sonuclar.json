@@ -1,0 +1,4592 @@
+{
+ "uyari": "GELİŞTİRME: yalnızca train koşuları; başarı kanıtı değildir",
+ "bolme": {
+  "train": [
+   "kosu_01"
+  ],
+  "val": [
+   "kosu_02"
+  ],
+  "test": [
+   "kosu_03"
+  ]
+ },
+ "secilen_model_val": "xgb/pair",
+ "secim": {
+  "pair": {
+   "level": "pair",
+   "features": [
+    "n_sessions",
+    "bytes_up",
+    "bytes_down",
+    "uplink_ratio",
+    "size_up_std",
+    "size_down_mean",
+    "size_down_std",
+    "iat_std",
+    "session_dur_mean",
+    "active_span",
+    "n_bursts",
+    "periodicity",
+    "is_new_edge",
+    "edge_age",
+    "hist_bytes_up",
+    "hist_presence",
+    "ch_tls",
+    "ch_doh",
+    "ch_quic",
+    "long_n_bursts",
+    "long_periodicity",
+    "long_interval",
+    "long_bytes_up",
+    "long_presence",
+    "long_trend",
+    "out_degree",
+    "new_dst",
+    "dst_entropy",
+    "host_bytes_up",
+    "host_uplink_ratio",
+    "host_sessions",
+    "up_vs_history",
+    "in_degree",
+    "dst_bytes_up",
+    "top_host_share"
+   ],
+   "masks": [
+    "size_up_std",
+    "size_down_mean",
+    "size_down_std",
+    "iat_std",
+    "hist_presence",
+    "long_periodicity",
+    "long_interval",
+    "long_trend",
+    "up_vs_history"
+   ],
+   "dropped": {
+    "pkts_up": "bytes_up ile rho=0.982",
+    "pkts_down": "bytes_up ile rho=0.93",
+    "size_up_mean": "uplink_ratio ile rho=0.934",
+    "iat_mean": "iat_std ile rho=0.984",
+    "rate_up": "bytes_up ile rho=1.0",
+    "ch_other": "sabit",
+    "dst_uplink_ratio": "uplink_ratio ile rho=0.92",
+    "dst_age": "edge_age ile rho=0.999"
+   },
+   "risky_masks": {
+    "periodicity": 0.254
+   }
+  },
+  "session": {
+   "level": "session",
+   "features": [
+    "bytes_up",
+    "bytes_down",
+    "uplink_ratio",
+    "size_up_std",
+    "size_down_mean",
+    "size_down_std",
+    "iat_std",
+    "session_dur_mean",
+    "n_bursts",
+    "edge_age",
+    "ch_tls",
+    "ch_doh",
+    "ch_quic",
+    "long_n_bursts",
+    "long_periodicity",
+    "long_interval",
+    "long_bytes_up",
+    "long_presence",
+    "out_degree",
+    "new_dst",
+    "dst_entropy",
+    "host_bytes_up",
+    "host_uplink_ratio",
+    "host_sessions",
+    "up_vs_history",
+    "in_degree",
+    "dst_bytes_up",
+    "dst_uplink_ratio",
+    "top_host_share",
+    "dst_age"
+   ],
+   "masks": [
+    "size_up_std",
+    "size_down_mean",
+    "size_down_std",
+    "iat_std",
+    "long_interval",
+    "up_vs_history"
+   ],
+   "dropped": {
+    "n_sessions": "sabit",
+    "pkts_up": "bytes_up ile rho=0.939",
+    "pkts_down": "bytes_up ile rho=0.914",
+    "size_up_mean": "uplink_ratio ile rho=0.905",
+    "iat_mean": "iat_std ile rho=0.985",
+    "active_span": "session_dur_mean ile rho=1.0",
+    "rate_up": "bytes_up ile rho=1.0",
+    "periodicity": "long_periodicity ile rho=0.995",
+    "is_new_edge": "edge_age ile rho=-0.996",
+    "hist_bytes_up": "edge_age ile rho=0.999",
+    "hist_presence": "edge_age ile rho=0.999",
+    "ch_other": "sabit",
+    "long_trend": "yalnızca çift düzeyinde anlamlı"
+   },
+   "risky_masks": {
+    "long_periodicity": -0.134
+   }
+  }
+ },
+ "sonuclar": {
+  "xgb/pair": {
+   "esik": -1.4924477338790894,
+   "val": {
+    "esik": -1.4924477338790894,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 61,
+    "fp": 2,
+    "precision": 0.9682539682539683,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9413187760677074,
+     1.0
+    ],
+    "f1": 0.9838709677419354,
+    "auc": 0.9999836490697956,
+    "ap": 0.9986331201081903,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": -1.4924477338790894,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 48,
+    "fp": 2,
+    "precision": 0.96,
+    "recall": 0.8,
+    "recall_ga95": [
+     0.6766995761987095,
+     0.892158877475638
+    ],
+    "f1": 0.8727272727272728,
+    "auc": 0.9993012985300902,
+    "ap": 0.9551656621945477,
+    "fpr": 0.00039549139806209217,
+    "fpr_ga95": [
+     4.789943220288776e-05,
+     0.001427913091458052
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 6
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 6,
+      "ilk_alarm_pencere": 2
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "bilgi": {
+    "max_depth": 5,
+    "min_child_weight": 1,
+    "agac": 73
+   }
+  },
+  "xgb/session": {
+   "esik": -2.8043575286865234,
+   "val": {
+    "esik": -2.8043575286865234,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 64,
+    "fp": 4,
+    "precision": 0.9411764705882353,
+    "recall": 0.9846153846153847,
+    "recall_ga95": [
+     0.9172369122555336,
+     0.9996105711089028
+    ],
+    "f1": 0.962406015037594,
+    "auc": 0.9999503611653144,
+    "ap": 0.9930531376892471,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -2.8043575286865234,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 61,
+    "fp": 5,
+    "precision": 0.9242424242424242,
+    "recall": 0.9384615384615385,
+    "recall_ga95": [
+     0.849866599329491,
+     0.9829800288169797
+    ],
+    "f1": 0.9312977099236641,
+    "auc": 0.9998931623931624,
+    "ap": 0.9837123332244235,
+    "fpr": 0.0005600358422939068,
+    "fpr_ga95": [
+     0.00018186632117214507,
+     0.0013064488206307077
+    ],
+    "cihaz_gun_yanlis_alarm": 1.6666666666666667,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 19
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 5
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -2.8043575286865234,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 60,
+    "fp": 3,
+    "precision": 0.9523809523809523,
+    "recall": 0.9836065573770492,
+    "recall_ga95": [
+     0.9120118770772547,
+     0.9995850400871603
+    ],
+    "f1": 0.9677419354838709,
+    "auc": 0.999944406837305,
+    "ap": 0.9954076147025528,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -2.8043575286865234,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 58,
+    "fp": 5,
+    "precision": 0.9206349206349206,
+    "recall": 0.9666666666666667,
+    "recall_ga95": [
+     0.8847189555807483,
+     0.9959373753579065
+    ],
+    "f1": 0.943089430894309,
+    "auc": 0.9998648737723288,
+    "ap": 0.9872004776129334,
+    "fpr": 0.0009887284951552303,
+    "fpr_ga95": [
+     0.0003211129170430887,
+     0.0023058415303800297
+    ],
+    "cihaz_gun_yanlis_alarm": 1.6666666666666667,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 5
+    }
+   },
+   "bilgi": {
+    "max_depth": 3,
+    "min_child_weight": 1,
+    "agac": 425
+   }
+  },
+  "xgb_gecmis3/pair": {
+   "esik": -0.6767207384109497,
+   "val": {
+    "esik": -0.6767207384109497,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 61,
+    "fp": 1,
+    "precision": 0.9838709677419355,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9413187760677074,
+     1.0
+    ],
+    "f1": 0.991869918699187,
+    "auc": 0.9999901894418773,
+    "ap": 0.9991936206303658,
+    "fpr": 0.00019948134849391582,
+    "fpr_ga95": [
+     5.050417724213643e-06,
+     0.0011109322768095775
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "test": {
+    "esik": -0.6767207384109497,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 50,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "recall_ga95": [
+     0.7147807451712972,
+     0.9170711898409363
+    ],
+    "f1": 0.9090909090909091,
+    "auc": 0.999904422912135,
+    "ap": 0.9920698951227332,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 8
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 8,
+      "ilk_alarm_pencere": 2
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "bilgi": {
+    "max_depth": 5,
+    "min_child_weight": 1,
+    "agac": 23
+   }
+  },
+  "xgb_gecmis3/session": {
+   "esik": -2.5006704330444336,
+   "val": {
+    "esik": -2.5006704330444336,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 65,
+    "fp": 4,
+    "precision": 0.9420289855072463,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9448283656811867,
+     1.0
+    ],
+    "f1": 0.9701492537313433,
+    "auc": 0.9999623429529972,
+    "ap": 0.9946315957916949,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -2.5006704330444336,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 62,
+    "fp": 13,
+    "precision": 0.8266666666666667,
+    "recall": 0.9538461538461539,
+    "recall_ga95": [
+     0.8709887201017411,
+     0.9903789211596614
+    ],
+    "f1": 0.8857142857142857,
+    "auc": 0.9996881031155225,
+    "ap": 0.958720259174318,
+    "fpr": 0.0014560931899641578,
+    "fpr_ga95": [
+     0.0007755289134826868,
+     0.002488676559217018
+    ],
+    "cihaz_gun_yanlis_alarm": 4.333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 19
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 11,
+     "benign_telemetri": 2
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -2.5006704330444336,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 61,
+    "fp": 3,
+    "precision": 0.953125,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9413187760677074,
+     1.0
+    ],
+    "f1": 0.976,
+    "auc": 0.9999574875814685,
+    "ap": 0.996402179781011,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -2.5006704330444336,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 59,
+    "fp": 13,
+    "precision": 0.8194444444444444,
+    "recall": 0.9833333333333333,
+    "recall_ga95": [
+     0.910600949942513,
+     0.999578125547658
+    ],
+    "f1": 0.893939393939394,
+    "auc": 0.9996440577417441,
+    "ap": 0.9695100737677508,
+    "fpr": 0.002570694087403599,
+    "fpr_ga95": [
+     0.001369474267830317,
+     0.0043919533139093045
+    ],
+    "cihaz_gun_yanlis_alarm": 4.333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 11,
+     "benign_telemetri": 2
+    }
+   },
+   "bilgi": {
+    "max_depth": 5,
+    "min_child_weight": 5,
+    "agac": 466
+   }
+  },
+  "xgb_3600s/pair": {
+   "esik": 1.3635574579238892,
+   "val": {
+    "esik": 1.3635574579238892,
+    "kenar": 633,
+    "pozitif": 8,
+    "tp": 4,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.5,
+    "recall_ga95": [
+     0.15701277048705797,
+     0.842987229512942
+    ],
+    "f1": 0.6666666666666666,
+    "auc": 0.9892,
+    "ap": 0.8370779664324747,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.0058848233198575345
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0
+     },
+     "exfil_doh": {
+      "kenar": 3,
+      "yakalanan": 2
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 3,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "test": {
+    "esik": 1.3635574579238892,
+    "kenar": 638,
+    "pozitif": 7,
+    "tp": 3,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.42857142857142855,
+    "recall_ga95": [
+     0.09898827844250789,
+     0.8159484323599169
+    ],
+    "f1": 0.6,
+    "auc": 0.9995472039846048,
+    "ap": 0.9682539682539681,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.005829029611471639
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 1
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 1
+     },
+     "exfil_doh": {
+      "kenar": 2,
+      "yakalanan": 1
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 1,
+      "ilk_alarm_pencere": 2
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 1,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 2,
+      "yakalanan": 1,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "bilgi": {
+    "max_depth": 5,
+    "min_child_weight": 1,
+    "agac": 118
+   }
+  },
+  "xgb_3600s/session": {
+   "esik": -1.62458074092865,
+   "val": {
+    "esik": -1.62458074092865,
+    "kenar": 7842,
+    "pozitif": 14,
+    "tp": 11,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.7857142857142857,
+    "recall_ga95": [
+     0.4920243229515282,
+     0.9534207121101327
+    ],
+    "f1": 0.88,
+    "auc": 0.9627618804292285,
+    "ap": 0.8086946809327338,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.0004711306098430265
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 2
+     },
+     "exfil_doh": {
+      "kenar": 9,
+      "yakalanan": 7
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 9,
+      "yakalanan": 7,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "test": {
+    "esik": -1.62458074092865,
+    "kenar": 7831,
+    "pozitif": 12,
+    "tp": 0,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "recall_ga95": [
+     0.0,
+     0.2646484693970512
+    ],
+    "f1": 0.0,
+    "auc": 0.991431129300422,
+    "ap": 0.09836065573770492,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00047167277320710784
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 0
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0
+     },
+     "exfil_doh": {
+      "kenar": 7,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 7,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 0,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "val_cift_birimi": {
+    "esik": -1.62458074092865,
+    "kenar": 633,
+    "pozitif": 8,
+    "tp": 6,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.75,
+    "recall_ga95": [
+     0.34914420558717585,
+     0.9681459737500557
+    ],
+    "f1": 0.8571428571428571,
+    "auc": 0.9279,
+    "ap": 0.818887471138656,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.0058848233198575345
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 2
+     },
+     "exfil_doh": {
+      "kenar": 3,
+      "yakalanan": 2
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 3,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "test_cift_birimi": {
+    "esik": -1.62458074092865,
+    "kenar": 638,
+    "pozitif": 7,
+    "tp": 0,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "recall_ga95": [
+     0.0,
+     0.40961639722500337
+    ],
+    "f1": 0.0,
+    "auc": 0.9255150554675119,
+    "ap": 0.07291666666666667,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.005829029611471639
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 0
+     },
+     "exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0
+     },
+     "exfil_doh": {
+      "kenar": 2,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 3,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 2,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 2,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 0,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "bilgi": {
+    "max_depth": 3,
+    "min_child_weight": 5,
+    "agac": 1
+   }
+  },
+  "xgb_gecmissiz/pair": {
+   "esik": 0.6860391497612,
+   "val": {
+    "esik": 0.6860391497612,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 57,
+    "fp": 2,
+    "precision": 0.9661016949152542,
+    "recall": 0.9344262295081968,
+    "recall_ga95": [
+     0.8405310453592895,
+     0.9818458040240317
+    ],
+    "f1": 0.95,
+    "auc": 0.9998986242327326,
+    "ap": 0.9926753139091212,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 21
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 21,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": 0.6860391497612,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 50,
+    "fp": 4,
+    "precision": 0.9259259259259259,
+    "recall": 0.8333333333333334,
+    "recall_ga95": [
+     0.7147807451712972,
+     0.9170711898409363
+    ],
+    "f1": 0.8771929824561403,
+    "auc": 0.999261749390284,
+    "ap": 0.9609748253132556,
+    "fpr": 0.0007909827961241843,
+    "fpr_ga95": [
+     0.00021555690591622487,
+     0.0020239805877627455
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 8
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 8,
+      "ilk_alarm_pencere": 2
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "bilgi": {
+    "max_depth": 3,
+    "min_child_weight": 1,
+    "agac": 128
+   }
+  },
+  "xgb_gecmissiz/session": {
+   "esik": -1.6149585247039795,
+   "val": {
+    "esik": -1.6149585247039795,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 63,
+    "fp": 4,
+    "precision": 0.9402985074626866,
+    "recall": 0.9692307692307692,
+    "recall_ga95": [
+     0.893229679425601,
+     0.9962517377804871
+    ],
+    "f1": 0.9545454545454547,
+    "auc": 0.9999537845332238,
+    "ap": 0.993634976364054,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 26
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 26,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -1.6149585247039795,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 58,
+    "fp": 4,
+    "precision": 0.9354838709677419,
+    "recall": 0.8923076923076924,
+    "recall_ga95": [
+     0.7906184007420958,
+     0.9555913430791529
+    ],
+    "f1": 0.9133858267716536,
+    "auc": 0.9998173421560518,
+    "ap": 0.9734375891813258,
+    "fpr": 0.00044802867383512545,
+    "fpr_ga95": [
+     0.00012208579556860627,
+     0.0011467304200739388
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 24
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 17
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 24,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -1.6149585247039795,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 59,
+    "fp": 3,
+    "precision": 0.9516129032258065,
+    "recall": 0.9672131147540983,
+    "recall_ga95": [
+     0.8865278328118185,
+     0.9960043968326835
+    ],
+    "f1": 0.959349593495935,
+    "auc": 0.9999313260931414,
+    "ap": 0.994320107295063,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -1.6149585247039795,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 56,
+    "fp": 4,
+    "precision": 0.9333333333333333,
+    "recall": 0.9333333333333333,
+    "recall_ga95": [
+     0.8380132448022711,
+     0.9815382224241185
+    ],
+    "f1": 0.9333333333333333,
+    "auc": 0.9997396348296091,
+    "ap": 0.9774562771826302,
+    "fpr": 0.0007909827961241843,
+    "fpr_ga95": [
+     0.00021555690591622487,
+     0.0020239805877627455
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 24
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 15
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 24,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 15,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "bilgi": {
+    "max_depth": 3,
+    "min_child_weight": 5,
+    "agac": 335
+   }
+  },
+  "xgb_suresiz/pair": {
+   "esik": -1.1492186784744263,
+   "val": {
+    "esik": -1.1492186784744263,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 61,
+    "fp": 2,
+    "precision": 0.9682539682539683,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9413187760677074,
+     1.0
+    ],
+    "f1": 0.9838709677419354,
+    "auc": 0.9999771086977138,
+    "ap": 0.9981170279544008,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": -1.1492186784744263,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 53,
+    "fp": 1,
+    "precision": 0.9814814814814815,
+    "recall": 0.8833333333333333,
+    "recall_ga95": [
+     0.7742838468543517,
+     0.951785158128658
+    ],
+    "f1": 0.9298245614035088,
+    "auc": 0.9995550721771802,
+    "ap": 0.9783316251166452,
+    "fpr": 0.00019774569903104609,
+    "fpr_ga95": [
+     5.006475105348886e-06,
+     0.0011012706341703767
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 11
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 2
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "bilgi": {
+    "max_depth": 5,
+    "min_child_weight": 1,
+    "agac": 49
+   }
+  },
+  "xgb_suresiz/session": {
+   "esik": -1.4770997762680054,
+   "val": {
+    "esik": -1.4770997762680054,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 62,
+    "fp": 4,
+    "precision": 0.9393939393939394,
+    "recall": 0.9538461538461539,
+    "recall_ga95": [
+     0.8709887201017411,
+     0.9903789211596614
+    ],
+    "f1": 0.9465648854961831,
+    "auc": 0.9999144158022663,
+    "ap": 0.9877804548843203,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -1.4770997762680054,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 50,
+    "fp": 1,
+    "precision": 0.9803921568627451,
+    "recall": 0.7692307692307693,
+    "recall_ga95": [
+     0.6481033437257788,
+     0.8647062868093746
+    ],
+    "f1": 0.8620689655172413,
+    "auc": 0.9998500827129859,
+    "ap": 0.9786701660466346,
+    "fpr": 0.00011200716845878136,
+    "fpr_ga95": [
+     2.835771963094524e-06,
+     0.0006239042452116355
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 16
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 9
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 9,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -1.4770997762680054,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 58,
+    "fp": 3,
+    "precision": 0.9508196721311475,
+    "recall": 0.9508196721311475,
+    "recall_ga95": [
+     0.8629307780841057,
+     0.9897406848316792
+    ],
+    "f1": 0.9508196721311475,
+    "auc": 0.9999051646048144,
+    "ap": 0.9921413593159513,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -1.4770997762680054,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 50,
+    "fp": 1,
+    "precision": 0.9803921568627451,
+    "recall": 0.8333333333333334,
+    "recall_ga95": [
+     0.7147807451712972,
+     0.9170711898409363
+    ],
+    "f1": 0.9009009009009009,
+    "auc": 0.9998187331092215,
+    "ap": 0.984375335486997,
+    "fpr": 0.00019774569903104609,
+    "fpr_ga95": [
+     5.006475105348886e-06,
+     0.0011012706341703767
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 16
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 9
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 9,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "bilgi": {
+    "max_depth": 3,
+    "min_child_weight": 1,
+    "agac": 480
+   }
+  },
+  "dogrusal/pair": {
+   "esik": -0.12805938720703125,
+   "val": {
+    "esik": -0.12805938720703125,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 60,
+    "fp": 2,
+    "precision": 0.967741935483871,
+    "recall": 0.9836065573770492,
+    "recall_ga95": [
+     0.9120118770772547,
+     0.9995850400871603
+    ],
+    "f1": 0.975609756097561,
+    "auc": 0.9998430310700375,
+    "ap": 0.9925970716752766,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": -0.12805938720703125,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 58,
+    "fp": 4,
+    "precision": 0.9354838709677419,
+    "recall": 0.9666666666666667,
+    "recall_ga95": [
+     0.8847189555807483,
+     0.9959373753579065
+    ],
+    "f1": 0.9508196721311476,
+    "auc": 0.9937907850504252,
+    "ap": 0.9816442468460251,
+    "fpr": 0.0007909827961241843,
+    "fpr_ga95": [
+     0.00021555690591622487,
+     0.0020239805877627455
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "bilgi": {
+    "C": 1.0
+   }
+  },
+  "dogrusal/session": {
+   "esik": 2.9937095642089844,
+   "val": {
+    "esik": 2.9937095642089844,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 39,
+    "fp": 4,
+    "precision": 0.9069767441860465,
+    "recall": 0.6,
+    "recall_ga95": [
+     0.4709789089533719,
+     0.7196003581328544
+    ],
+    "f1": 0.7222222222222222,
+    "auc": 0.9993786587244531,
+    "ap": 0.8802826604974846,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 7
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 13
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 7,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 13,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": 2.9937095642089844,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 23,
+    "fp": 1,
+    "precision": 0.9583333333333334,
+    "recall": 0.35384615384615387,
+    "recall_ga95": [
+     0.2391754711515238,
+     0.4823094564886774
+    ],
+    "f1": 0.5168539325842697,
+    "auc": 0.9990143369175627,
+    "ap": 0.8920094145329969,
+    "fpr": 0.00011200716845878136,
+    "fpr_ga95": [
+     2.835771963094524e-06,
+     0.0006239042452116355
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 4
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 2
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 4,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 12
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "val_cift_birimi": {
+    "esik": 2.9937095642089844,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 38,
+    "fp": 3,
+    "precision": 0.926829268292683,
+    "recall": 0.6229508196721312,
+    "recall_ga95": [
+     0.4896330587947218,
+     0.7439064996561002
+    ],
+    "f1": 0.7450980392156863,
+    "auc": 0.9991726429316564,
+    "ap": 0.904040441842842,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 7
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 12
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 19,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 7,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 12,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": 2.9937095642089844,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 23,
+    "fp": 1,
+    "precision": 0.9583333333333334,
+    "recall": 0.38333333333333336,
+    "recall_ga95": [
+     0.26070705801599925,
+     0.5178850485688385
+    ],
+    "f1": 0.5476190476190476,
+    "auc": 0.9988530749456199,
+    "ap": 0.9049562596185811,
+    "fpr": 0.00019774569903104609,
+    "fpr_ga95": [
+     5.006475105348886e-06,
+     0.0011012706341703767
+    ],
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 4
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 2
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 4,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 12
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 1
+    }
+   },
+   "bilgi": {
+    "C": 1.0
+   }
+  },
+  "gnn/pair": {
+   "esik": 2.729022979736328,
+   "val": {
+    "esik": 2.729022979736328,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 24,
+    "fp": 2,
+    "precision": 0.9230769230769231,
+    "recall": 0.39344262295081966,
+    "recall_ga95": [
+     0.27072892106981655,
+     0.5268639296056981
+    ],
+    "f1": 0.5517241379310345,
+    "auc": 0.9856929360711331,
+    "ap": 0.6937188291150294,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 15
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 15,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": 2.729022979736328,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 17,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.2833333333333333,
+    "recall_ga95": [
+     0.17450528351437514,
+     0.41443606894983004
+    ],
+    "f1": 0.4415584415584416,
+    "auc": 0.9947399644057742,
+    "ap": 0.7486666704897347,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 0
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 1,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "tohumlar": {
+    "recall": [
+     0.23333333333333334,
+     0.3
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ],
+    "ap": [
+     0.7371901981271263,
+     0.6922097026160171
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.5142349134439528,
+     "en_iyi_tur": 57,
+     "tur": 82,
+     "egitim_s": 12.4
+    },
+    {
+     "val_ap": 0.696166325624684,
+     "en_iyi_tur": 68,
+     "tur": 93,
+     "egitim_s": 13.1
+    }
+   ]
+  },
+  "gnn/session": {
+   "esik": 1.1412363648414612,
+   "val": {
+    "esik": 1.1412363648414612,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 21,
+    "fp": 4,
+    "precision": 0.84,
+    "recall": 0.3230769230769231,
+    "recall_ga95": [
+     0.21232760693939293,
+     0.4505495670997733
+    ],
+    "f1": 0.4666666666666667,
+    "auc": 0.9976721098216424,
+    "ap": 0.7561499972060302,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 3
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 1
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 3,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 1,
+      "ilk_alarm_pencere": 4
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": 1.1412363648414612,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 31,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.47692307692307695,
+    "recall_ga95": [
+     0.35145968076083006,
+     0.6045575385715867
+    ],
+    "f1": 0.6458333333333334,
+    "auc": 0.999228012131238,
+    "ap": 0.9464298538456374,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00041309559495053566
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 2
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 12
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 12,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "val_cift_birimi": {
+    "esik": 1.1412363648414612,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 21,
+    "fp": 3,
+    "precision": 0.875,
+    "recall": 0.3442622950819672,
+    "recall_ga95": [
+     0.22725762859050005,
+     0.47694848448187627
+    ],
+    "f1": 0.4941176470588235,
+    "auc": 0.9971843698187991,
+    "ap": 0.7994667336195367,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 3
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 1
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 3,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 1,
+      "ilk_alarm_pencere": 4
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": 1.1412363648414612,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 29,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.48333333333333334,
+    "recall_ga95": [
+     0.3523129300021264,
+     0.6160539826684032
+    ],
+    "f1": 0.6516853932584269,
+    "auc": 0.9990244545514468,
+    "ap": 0.9468154451767127,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 2
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 10
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 2,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 10,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "tohumlar": {
+    "recall": [
+     0.5692307692307692,
+     0.38461538461538464
+    ],
+    "fpr": [
+     0.0,
+     0.00011200716845878136
+    ],
+    "ap": [
+     0.9134061394533262,
+     0.9243044730772413
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.798889099405622,
+     "en_iyi_tur": 63,
+     "tur": 88,
+     "egitim_s": 15.7
+    },
+    {
+     "val_ap": 0.7259125108224546,
+     "en_iyi_tur": 60,
+     "tur": 85,
+     "egitim_s": 15.3
+    }
+   ]
+  },
+  "gnn_grusuz/pair": {
+   "esik": 2.4719501733779907,
+   "val": {
+    "esik": 2.4719501733779907,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 11,
+    "fp": 2,
+    "precision": 0.8461538461538461,
+    "recall": 0.18032786885245902,
+    "recall_ga95": [
+     0.09360976979434993,
+     0.299786377267992
+    ],
+    "f1": 0.29729729729729726,
+    "auc": 0.984316187747921,
+    "ap": 0.540631439038399,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 11
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 0
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 1,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": 2.4719501733779907,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 14,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.23333333333333334,
+    "recall_ga95": [
+     0.13383734388884802,
+     0.3603827871057576
+    ],
+    "f1": 0.37837837837837834,
+    "auc": 0.9893118449673719,
+    "ap": 0.7154328058653344,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 0
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 14
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 14,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 1,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "tohumlar": {
+    "recall": [
+     0.18333333333333332,
+     0.55
+    ],
+    "fpr": [
+     0.00019774569903104609,
+     0.0017797112912794147
+    ],
+    "ap": [
+     0.6900528879538398,
+     0.6561174018542457
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.5278403717584884,
+     "en_iyi_tur": 120,
+     "tur": 120,
+     "egitim_s": 9.1
+    },
+    {
+     "val_ap": 0.5541227406029352,
+     "en_iyi_tur": 11,
+     "tur": 36,
+     "egitim_s": 2.7
+    }
+   ]
+  },
+  "gnn_grusuz/session": {
+   "esik": 0.9270808175206184,
+   "val": {
+    "esik": 0.9270808175206184,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 40,
+    "fp": 4,
+    "precision": 0.9090909090909091,
+    "recall": 0.6153846153846154,
+    "recall_ga95": [
+     0.4864297327772668,
+     0.7334640617045606
+    ],
+    "f1": 0.7339449541284404,
+    "auc": 0.9990397453014276,
+    "ap": 0.8850638404006999,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 11
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": 0.9270808175206184,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 34,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.5230769230769231,
+    "recall_ga95": [
+     0.39544246142841327,
+     0.6485403192391699
+    ],
+    "f1": 0.686868686868687,
+    "auc": 0.9989902122966638,
+    "ap": 0.913749717530018,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00041309559495053566
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 11
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 6
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 6,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "val_cift_birimi": {
+    "esik": 0.9270808175206184,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 40,
+    "fp": 3,
+    "precision": 0.9302325581395349,
+    "recall": 0.6557377049180327,
+    "recall_ga95": [
+     0.5230515155181237,
+     0.7727423714095
+    ],
+    "f1": 0.7692307692307692,
+    "auc": 0.998731167816137,
+    "ap": 0.9050277517742862,
+    "fpr": 0.0005984440454817474,
+    "fpr_ga95": [
+     0.00012343055667727446,
+     0.001747901680179908
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 11
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 9,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "test_cift_birimi": {
+    "esik": 0.9270808175206184,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 33,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.55,
+    "recall_ga95": [
+     0.4161191456332159,
+     0.6787784765366431
+    ],
+    "f1": 0.7096774193548387,
+    "auc": 0.9986157801067826,
+    "ap": 0.9258087378496416,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 11
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 5
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 11,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 5,
+      "ilk_alarm_pencere": 1
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "tohumlar": {
+    "recall": [
+     0.23076923076923078,
+     0.6153846153846154
+    ],
+    "fpr": [
+     0.0010080645161290322,
+     0.0
+    ],
+    "ap": [
+     0.44399665062747473,
+     0.9308616643907864
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.444315074659377,
+     "en_iyi_tur": 27,
+     "tur": 52,
+     "egitim_s": 6.7
+    },
+    {
+     "val_ap": 0.9315599006512094,
+     "en_iyi_tur": 109,
+     "tur": 120,
+     "egitim_s": 12.8
+    }
+   ]
+  },
+  "gnn_grafsiz/pair": {
+   "esik": -0.2549790143966675,
+   "val": {
+    "esik": -0.2549790143966675,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 60,
+    "fp": 2,
+    "precision": 0.967741935483871,
+    "recall": 0.9836065573770492,
+    "recall_ga95": [
+     0.9120118770772547,
+     0.9995850400871603
+    ],
+    "f1": 0.975609756097561,
+    "auc": 0.999803788837547,
+    "ap": 0.9918710201869665,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": -0.2549790143966675,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 58,
+    "fp": 2,
+    "precision": 0.9666666666666667,
+    "recall": 0.9666666666666667,
+    "recall_ga95": [
+     0.8847189555807483,
+     0.9959373753579065
+    ],
+    "f1": 0.9666666666666667,
+    "auc": 0.9999670423834949,
+    "ap": 0.9974927675988428,
+    "fpr": 0.00039549139806209217,
+    "fpr_ga95": [
+     4.789943220288776e-05,
+     0.001427913091458052
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "tohumlar": {
+    "recall": [
+     0.9666666666666667,
+     0.9666666666666667
+    ],
+    "fpr": [
+     0.00039549139806209217,
+     0.00039549139806209217
+    ],
+    "ap": [
+     0.9911202185792352,
+     0.9984118852459016
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.9874825263692973,
+     "en_iyi_tur": 79,
+     "tur": 104,
+     "egitim_s": 11.2
+    },
+    {
+     "val_ap": 0.994132873166523,
+     "en_iyi_tur": 79,
+     "tur": 104,
+     "egitim_s": 11.2
+    }
+   ]
+  },
+  "gnn_grafsiz/session": {
+   "esik": -0.08439803123474121,
+   "val": {
+    "esik": -0.08439803123474121,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 65,
+    "fp": 4,
+    "precision": 0.9420289855072463,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9448283656811867,
+     1.0
+    ],
+    "f1": 0.9701492537313433,
+    "auc": 0.9999982883160453,
+    "ap": 0.9997668997668996,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 27,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -0.08439803123474121,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 43,
+    "fp": 3,
+    "precision": 0.9347826086956522,
+    "recall": 0.6615384615384615,
+    "recall_ga95": [
+     0.5335063341340532,
+     0.774314570056555
+    ],
+    "f1": 0.7747747747747747,
+    "auc": 0.9976719740832645,
+    "ap": 0.855256612157149,
+    "fpr": 0.0003360215053763441,
+    "fpr_ga95": [
+     6.930107408027413e-05,
+     0.000981680303022132
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -0.08439803123474121,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 61,
+    "fp": 4,
+    "precision": 0.9384615384615385,
+    "recall": 1.0,
+    "recall_ga95": [
+     0.9413187760677074,
+     1.0
+    ],
+    "f1": 0.9682539682539683,
+    "auc": 0.9999967298139592,
+    "ap": 0.9997355896351137,
+    "fpr": 0.0007979253939756633,
+    "fpr_ga95": [
+     0.00021744924816089224,
+     0.0020417343674106864
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 23,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -0.08439803123474121,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 43,
+    "fp": 3,
+    "precision": 0.9347826086956522,
+    "recall": 0.7166666666666667,
+    "recall_ga95": [
+     0.5855639310501699,
+     0.8254947164856249
+    ],
+    "f1": 0.8113207547169811,
+    "auc": 0.9978313888339595,
+    "ap": 0.8950180862154484,
+    "fpr": 0.0005932370970931383,
+    "fpr_ga95": [
+     0.00012235646403707366,
+     0.0017327021911900024
+    ],
+    "cihaz_gun_yanlis_alarm": 1.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 26,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 3
+    }
+   },
+   "tohumlar": {
+    "recall": [
+     0.6461538461538462,
+     0.676923076923077
+    ],
+    "fpr": [
+     0.0003360215053763441,
+     0.00011200716845878136
+    ],
+    "ap": [
+     0.849636855303141,
+     0.8328663040504991
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.9990456285167824,
+     "en_iyi_tur": 65,
+     "tur": 90,
+     "egitim_s": 12.5
+    },
+    {
+     "val_ap": 0.9997668997668998,
+     "en_iyi_tur": 64,
+     "tur": 89,
+     "egitim_s": 12.1
+    }
+   ]
+  },
+  "mlp/pair": {
+   "esik": -0.8784464299678802,
+   "val": {
+    "esik": -0.8784464299678802,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 60,
+    "fp": 2,
+    "precision": 0.967741935483871,
+    "recall": 0.9836065573770492,
+    "recall_ga95": [
+     0.9120118770772547,
+     0.9995850400871603
+    ],
+    "f1": 0.975609756097561,
+    "auc": 0.998649413165115,
+    "ap": 0.9854519773208799,
+    "fpr": 0.00039896269698783165,
+    "fpr_ga95": [
+     4.831988589262002e-05,
+     0.0014404396096015192
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 20,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 18,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 22,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "test": {
+    "esik": -0.8784464299678802,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 58,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.9666666666666667,
+    "recall_ga95": [
+     0.8847189555807483,
+     0.9959373753579065
+    ],
+    "f1": 0.983050847457627,
+    "auc": 0.9969514204732713,
+    "ap": 0.977368760667749,
+    "fpr": 0.0,
+    "fpr_ga95": [
+     0.0,
+     0.00072919405499606
+    ],
+    "cihaz_gun_yanlis_alarm": 0.0,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 25,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 0
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 16,
+      "ilk_alarm_pencere": 0
+     }
+    },
+    "olay_yakalanan": 3,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {}
+   },
+   "tohumlar": {
+    "recall": [
+     0.03333333333333333,
+     0.9666666666666667
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ],
+    "ap": [
+     0.7582520945668495,
+     0.9769449880408786
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.6162591642546081,
+     "en_iyi_tur": 31,
+     "tur": 56,
+     "egitim_s": 2.2
+    },
+    {
+     "val_ap": 0.9855867553968513,
+     "en_iyi_tur": 120,
+     "tur": 120,
+     "egitim_s": 5.1
+    }
+   ]
+  },
+  "mlp/session": {
+   "esik": -0.0331711620092392,
+   "val": {
+    "esik": -0.0331711620092392,
+    "kenar": 9053,
+    "pozitif": 65,
+    "tp": 23,
+    "fp": 4,
+    "precision": 0.8518518518518519,
+    "recall": 0.35384615384615387,
+    "recall_ga95": [
+     0.2391754711515238,
+     0.4823094564886774
+    ],
+    "f1": 0.5,
+    "auc": 0.99266201088631,
+    "ap": 0.6182937118024812,
+    "fpr": 0.0004450378282153983,
+    "fpr_ga95": [
+     0.00012127071698498711,
+     0.0011390780020424298
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 6
+     },
+     "exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 6,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 27,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test": {
+    "esik": -0.0331711620092392,
+    "kenar": 8993,
+    "pozitif": 65,
+    "tp": 16,
+    "fp": 2,
+    "precision": 0.8888888888888888,
+    "recall": 0.24615384615384617,
+    "recall_ga95": [
+     0.14772305459974178,
+     0.3687285825938409
+    ],
+    "f1": 0.3855421686746988,
+    "auc": 0.9954628480838158,
+    "ap": 0.7039016734954519,
+    "fpr": 0.00022401433691756272,
+    "fpr_ga95": [
+     2.7130326892321052e-05,
+     0.0008089800654379363
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 13
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 3
+     },
+     "exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 13,
+      "ilk_alarm_pencere": 2
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 3,
+      "ilk_alarm_pencere": 9
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 22,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "val_cift_birimi": {
+    "esik": -0.0331711620092392,
+    "kenar": 5074,
+    "pozitif": 61,
+    "tp": 23,
+    "fp": 4,
+    "precision": 0.8518518518518519,
+    "recall": 0.3770491803278688,
+    "recall_ga95": [
+     0.2560935003438997,
+     0.5103669412052783
+    ],
+    "f1": 0.5227272727272727,
+    "auc": 0.9911901188058588,
+    "ap": 0.6690460196842379,
+    "fpr": 0.0007979253939756633,
+    "fpr_ga95": [
+     0.00021744924816089224,
+     0.0020417343674106864
+    ],
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17
+     },
+     "exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 6
+     },
+     "exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_02/exfil_tls": {
+      "kenar": 20,
+      "yakalanan": 17,
+      "ilk_alarm_pencere": 1
+     },
+     "kosu_02/exfil_quic": {
+      "kenar": 18,
+      "yakalanan": 6,
+      "ilk_alarm_pencere": 3
+     },
+     "kosu_02/exfil_doh": {
+      "kenar": 23,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 4
+    }
+   },
+   "test_cift_birimi": {
+    "esik": -0.0331711620092392,
+    "kenar": 5117,
+    "pozitif": 60,
+    "tp": 16,
+    "fp": 2,
+    "precision": 0.8888888888888888,
+    "recall": 0.26666666666666666,
+    "recall_ga95": [
+     0.16074645159041534,
+     0.39661034002549556
+    ],
+    "f1": 0.41025641025641024,
+    "auc": 0.9942620789664491,
+    "ap": 0.7480443117494519,
+    "fpr": 0.00039549139806209217,
+    "fpr_ga95": [
+     4.789943220288776e-05,
+     0.001427913091458052
+    ],
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666,
+    "turler": {
+     "exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 13
+     },
+     "exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 3
+     },
+     "exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0
+     }
+    },
+    "olaylar": {
+     "kosu_03/exfil_tls": {
+      "kenar": 26,
+      "yakalanan": 13,
+      "ilk_alarm_pencere": 2
+     },
+     "kosu_03/exfil_quic": {
+      "kenar": 17,
+      "yakalanan": 3,
+      "ilk_alarm_pencere": 9
+     },
+     "kosu_03/exfil_doh": {
+      "kenar": 17,
+      "yakalanan": 0,
+      "ilk_alarm_pencere": null
+     }
+    },
+    "olay_yakalanan": 2,
+    "olay": 3,
+    "yanlis_alarm_siniflari": {
+     "benign_kisisel_senkron": 2
+    }
+   },
+   "tohumlar": {
+    "recall": [
+     0.07692307692307693,
+     0.24615384615384617
+    ],
+    "fpr": [
+     0.00022401433691756272,
+     0.00022401433691756272
+    ],
+    "ap": [
+     0.608874123743289,
+     0.6729278658102784
+    ]
+   },
+   "bilgi": [
+    {
+     "val_ap": 0.5376452956987501,
+     "en_iyi_tur": 30,
+     "tur": 55,
+     "egitim_s": 4.2
+    },
+    {
+     "val_ap": 0.6692012398307478,
+     "en_iyi_tur": 28,
+     "tur": 53,
+     "egitim_s": 3.4
+    }
+   ]
+  }
+ },
+ "esik_taramasi_val": {
+  "xgb/pair": [
+   {
+    "butce": 0.0001,
+    "esik": 0.9071635603904724,
+    "precision": 1.0,
+    "recall": 0.9180327868852459,
+    "f1": 0.9572649572649572,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": -1.0198394060134888,
+    "precision": 0.9838709677419355,
+    "recall": 1.0,
+    "f1": 0.991869918699187,
+    "fpr": 0.00019948134849391582,
+    "fp": 1,
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333
+   },
+   {
+    "butce": 0.0005,
+    "esik": -1.4924477338790894,
+    "precision": 0.9682539682539683,
+    "recall": 1.0,
+    "f1": 0.9838709677419354,
+    "fpr": 0.00039896269698783165,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.001,
+    "esik": -1.563338279724121,
+    "precision": 0.9384615384615385,
+    "recall": 1.0,
+    "f1": 0.9682539682539683,
+    "fpr": 0.0007979253939756633,
+    "fp": 4,
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333
+   },
+   {
+    "butce": 0.0025,
+    "esik": -1.9694645404815674,
+    "precision": 0.8356164383561644,
+    "recall": 1.0,
+    "f1": 0.9104477611940298,
+    "fpr": 0.0023937761819269898,
+    "fp": 12,
+    "cihaz_gun_yanlis_alarm": 4.0
+   },
+   {
+    "butce": 0.005,
+    "esik": -2.6556038856506348,
+    "precision": 0.7093023255813954,
+    "recall": 1.0,
+    "f1": 0.8299319727891157,
+    "fpr": 0.004987033712347895,
+    "fp": 25,
+    "cihaz_gun_yanlis_alarm": 8.333333333333334
+   },
+   {
+    "butce": 0.01,
+    "esik": -3.8731484413146973,
+    "precision": 0.5980392156862745,
+    "recall": 1.0,
+    "f1": 0.7484662576687116,
+    "fpr": 0.008178735288250548,
+    "fp": 41,
+    "cihaz_gun_yanlis_alarm": 13.666666666666666
+   }
+  ],
+  "xgb/session": [
+   {
+    "butce": 0.0001,
+    "esik": 2.6570465564727783,
+    "precision": 1.0,
+    "recall": 0.8153846153846154,
+    "f1": 0.8983050847457628,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": 0.8113638162612915,
+    "precision": 0.9666666666666667,
+    "recall": 0.8923076923076924,
+    "f1": 0.928,
+    "fpr": 0.00022251891410769915,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.0005,
+    "esik": -2.8043575286865234,
+    "precision": 0.9411764705882353,
+    "recall": 0.9846153846153847,
+    "f1": 0.962406015037594,
+    "fpr": 0.0004450378282153983,
+    "fp": 4,
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333
+   },
+   {
+    "butce": 0.001,
+    "esik": -3.3538076877593994,
+    "precision": 0.8904109589041096,
+    "recall": 1.0,
+    "f1": 0.9420289855072463,
+    "fpr": 0.0008900756564307966,
+    "fp": 8,
+    "cihaz_gun_yanlis_alarm": 2.6666666666666665
+   },
+   {
+    "butce": 0.0025,
+    "esik": -4.326170444488525,
+    "precision": 0.7471264367816092,
+    "recall": 1.0,
+    "f1": 0.8552631578947367,
+    "fpr": 0.002447708055184691,
+    "fp": 22,
+    "cihaz_gun_yanlis_alarm": 7.333333333333333
+   },
+   {
+    "butce": 0.005,
+    "esik": -5.35312032699585,
+    "precision": 0.5963302752293578,
+    "recall": 1.0,
+    "f1": 0.7471264367816092,
+    "fpr": 0.004895416110369382,
+    "fp": 44,
+    "cihaz_gun_yanlis_alarm": 14.666666666666666
+   },
+   {
+    "butce": 0.01,
+    "esik": -6.207314968109131,
+    "precision": 0.42207792207792205,
+    "recall": 1.0,
+    "f1": 0.593607305936073,
+    "fpr": 0.009902091677792612,
+    "fp": 89,
+    "cihaz_gun_yanlis_alarm": 29.666666666666668
+   }
+  ],
+  "dogrusal/pair": [
+   {
+    "butce": 0.0001,
+    "esik": 2.3084774017333984,
+    "precision": 1.0,
+    "recall": 0.9672131147540983,
+    "f1": 0.9833333333333333,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": 1.1581077575683594,
+    "precision": 0.9836065573770492,
+    "recall": 0.9836065573770492,
+    "f1": 0.9836065573770492,
+    "fpr": 0.00019948134849391582,
+    "fp": 1,
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333
+   },
+   {
+    "butce": 0.0005,
+    "esik": -0.12805938720703125,
+    "precision": 0.967741935483871,
+    "recall": 0.9836065573770492,
+    "f1": 0.975609756097561,
+    "fpr": 0.00039896269698783165,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.001,
+    "esik": -1.4053115844726562,
+    "precision": 0.9230769230769231,
+    "recall": 0.9836065573770492,
+    "f1": 0.9523809523809524,
+    "fpr": 0.000997406742469579,
+    "fp": 5,
+    "cihaz_gun_yanlis_alarm": 1.6666666666666667
+   },
+   {
+    "butce": 0.0025,
+    "esik": -2.2849655151367188,
+    "precision": 0.8333333333333334,
+    "recall": 0.9836065573770492,
+    "f1": 0.9022556390977444,
+    "fpr": 0.0023937761819269898,
+    "fp": 12,
+    "cihaz_gun_yanlis_alarm": 4.0
+   },
+   {
+    "butce": 0.005,
+    "esik": -3.006887435913086,
+    "precision": 0.7058823529411765,
+    "recall": 0.9836065573770492,
+    "f1": 0.8219178082191781,
+    "fpr": 0.004987033712347895,
+    "fp": 25,
+    "cihaz_gun_yanlis_alarm": 8.333333333333334
+   },
+   {
+    "butce": 0.01,
+    "esik": -3.321269989013672,
+    "precision": 0.5495495495495496,
+    "recall": 1.0,
+    "f1": 0.7093023255813954,
+    "fpr": 0.00997406742469579,
+    "fp": 50,
+    "cihaz_gun_yanlis_alarm": 16.666666666666668
+   }
+  ],
+  "dogrusal/session": [
+   {
+    "butce": 0.0001,
+    "esik": 7.50288200378418,
+    "precision": 1.0,
+    "recall": 0.12307692307692308,
+    "f1": 0.21917808219178084,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": 5.583120346069336,
+    "precision": 0.875,
+    "recall": 0.2153846153846154,
+    "f1": 0.345679012345679,
+    "fpr": 0.00022251891410769915,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.0005,
+    "esik": 2.9937095642089844,
+    "precision": 0.9069767441860465,
+    "recall": 0.6,
+    "f1": 0.7222222222222222,
+    "fpr": 0.0004450378282153983,
+    "fp": 4,
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333
+   },
+   {
+    "butce": 0.001,
+    "esik": 1.9165363311767578,
+    "precision": 0.8620689655172413,
+    "recall": 0.7692307692307693,
+    "f1": 0.8130081300813008,
+    "fpr": 0.0008900756564307966,
+    "fp": 8,
+    "cihaz_gun_yanlis_alarm": 2.6666666666666665
+   },
+   {
+    "butce": 0.0025,
+    "esik": 0.2027873992919922,
+    "precision": 0.7441860465116279,
+    "recall": 0.9846153846153847,
+    "f1": 0.847682119205298,
+    "fpr": 0.002447708055184691,
+    "fp": 22,
+    "cihaz_gun_yanlis_alarm": 7.333333333333333
+   },
+   {
+    "butce": 0.005,
+    "esik": -0.9164714813232422,
+    "precision": 0.5963302752293578,
+    "recall": 1.0,
+    "f1": 0.7471264367816092,
+    "fpr": 0.004895416110369382,
+    "fp": 44,
+    "cihaz_gun_yanlis_alarm": 14.666666666666666
+   },
+   {
+    "butce": 0.01,
+    "esik": -2.5163707733154297,
+    "precision": 0.42207792207792205,
+    "recall": 1.0,
+    "f1": 0.593607305936073,
+    "fpr": 0.009902091677792612,
+    "fp": 89,
+    "cihaz_gun_yanlis_alarm": 29.666666666666668
+   }
+  ],
+  "gnn/pair": [
+   {
+    "butce": 0.0001,
+    "esik": 4.467305302619934,
+    "precision": 1.0,
+    "recall": 0.16393442622950818,
+    "f1": 0.28169014084507044,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": 4.303105592727661,
+    "precision": 0.9166666666666666,
+    "recall": 0.18032786885245902,
+    "f1": 0.3013698630136986,
+    "fpr": 0.00019948134849391582,
+    "fp": 1,
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333
+   },
+   {
+    "butce": 0.0005,
+    "esik": 2.729022979736328,
+    "precision": 0.9230769230769231,
+    "recall": 0.39344262295081966,
+    "f1": 0.5517241379310345,
+    "fpr": 0.00039896269698783165,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.001,
+    "esik": 1.484719604253769,
+    "precision": 0.8571428571428571,
+    "recall": 0.4918032786885246,
+    "f1": 0.625,
+    "fpr": 0.000997406742469579,
+    "fp": 5,
+    "cihaz_gun_yanlis_alarm": 1.6666666666666667
+   },
+   {
+    "butce": 0.0025,
+    "esik": 0.6878687739372253,
+    "precision": 0.7391304347826086,
+    "recall": 0.5573770491803278,
+    "f1": 0.6355140186915887,
+    "fpr": 0.0023937761819269898,
+    "fp": 12,
+    "cihaz_gun_yanlis_alarm": 4.0
+   },
+   {
+    "butce": 0.005,
+    "esik": -0.5704060792922974,
+    "precision": 0.5901639344262295,
+    "recall": 0.5901639344262295,
+    "f1": 0.5901639344262295,
+    "fpr": 0.004987033712347895,
+    "fp": 25,
+    "cihaz_gun_yanlis_alarm": 8.333333333333334
+   },
+   {
+    "butce": 0.01,
+    "esik": -3.0645947456359863,
+    "precision": 0.43820224719101125,
+    "recall": 0.639344262295082,
+    "f1": 0.52,
+    "fpr": 0.00997406742469579,
+    "fp": 50,
+    "cihaz_gun_yanlis_alarm": 16.666666666666668
+   }
+  ],
+  "gnn/session": [
+   {
+    "butce": 0.0001,
+    "esik": 2.0793163180351257,
+    "precision": 1.0,
+    "recall": 0.2153846153846154,
+    "f1": 0.35443037974683544,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": 1.2857548594474792,
+    "precision": 0.9047619047619048,
+    "recall": 0.2923076923076923,
+    "f1": 0.4418604651162791,
+    "fpr": 0.00022251891410769915,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.0005,
+    "esik": 1.1412363648414612,
+    "precision": 0.84,
+    "recall": 0.3230769230769231,
+    "f1": 0.4666666666666667,
+    "fpr": 0.0004450378282153983,
+    "fp": 4,
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333
+   },
+   {
+    "butce": 0.001,
+    "esik": 0.24584757536649704,
+    "precision": 0.7948717948717948,
+    "recall": 0.47692307692307695,
+    "f1": 0.5961538461538463,
+    "fpr": 0.0008900756564307966,
+    "fp": 8,
+    "cihaz_gun_yanlis_alarm": 2.6666666666666665
+   },
+   {
+    "butce": 0.0025,
+    "esik": -0.8155753165483475,
+    "precision": 0.6716417910447762,
+    "recall": 0.6923076923076923,
+    "f1": 0.6818181818181818,
+    "fpr": 0.002447708055184691,
+    "fp": 22,
+    "cihaz_gun_yanlis_alarm": 7.333333333333333
+   },
+   {
+    "butce": 0.005,
+    "esik": -1.5143159627914429,
+    "precision": 0.5463917525773195,
+    "recall": 0.8153846153846154,
+    "f1": 0.6543209876543209,
+    "fpr": 0.004895416110369382,
+    "fp": 44,
+    "cihaz_gun_yanlis_alarm": 14.666666666666666
+   },
+   {
+    "butce": 0.01,
+    "esik": -2.995458960533142,
+    "precision": 0.41830065359477125,
+    "recall": 0.9846153846153847,
+    "f1": 0.5871559633027523,
+    "fpr": 0.009902091677792612,
+    "fp": 89,
+    "cihaz_gun_yanlis_alarm": 29.666666666666668
+   }
+  ],
+  "mlp/pair": [
+   {
+    "butce": 0.0001,
+    "esik": -0.23371174931526184,
+    "precision": 1.0,
+    "recall": 0.9672131147540983,
+    "f1": 0.9833333333333333,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": -0.6496817544102669,
+    "precision": 0.9836065573770492,
+    "recall": 0.9836065573770492,
+    "f1": 0.9836065573770492,
+    "fpr": 0.00019948134849391582,
+    "fp": 1,
+    "cihaz_gun_yanlis_alarm": 0.3333333333333333
+   },
+   {
+    "butce": 0.0005,
+    "esik": -0.8784464299678802,
+    "precision": 0.967741935483871,
+    "recall": 0.9836065573770492,
+    "f1": 0.975609756097561,
+    "fpr": 0.00039896269698783165,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.001,
+    "esik": -1.7819584012031555,
+    "precision": 0.9230769230769231,
+    "recall": 0.9836065573770492,
+    "f1": 0.9523809523809524,
+    "fpr": 0.000997406742469579,
+    "fp": 5,
+    "cihaz_gun_yanlis_alarm": 1.6666666666666667
+   },
+   {
+    "butce": 0.0025,
+    "esik": -2.6892570853233337,
+    "precision": 0.8333333333333334,
+    "recall": 0.9836065573770492,
+    "f1": 0.9022556390977444,
+    "fpr": 0.0023937761819269898,
+    "fp": 12,
+    "cihaz_gun_yanlis_alarm": 4.0
+   },
+   {
+    "butce": 0.005,
+    "esik": -3.0257580876350403,
+    "precision": 0.7058823529411765,
+    "recall": 0.9836065573770492,
+    "f1": 0.8219178082191781,
+    "fpr": 0.004987033712347895,
+    "fp": 25,
+    "cihaz_gun_yanlis_alarm": 8.333333333333334
+   },
+   {
+    "butce": 0.01,
+    "esik": -3.759188801050186,
+    "precision": 0.5454545454545454,
+    "recall": 0.9836065573770492,
+    "f1": 0.7017543859649122,
+    "fpr": 0.00997406742469579,
+    "fp": 50,
+    "cihaz_gun_yanlis_alarm": 16.666666666666668
+   }
+  ],
+  "mlp/session": [
+   {
+    "butce": 0.0001,
+    "esik": -0.009727858006954193,
+    "precision": 1.0,
+    "recall": 0.24615384615384617,
+    "f1": 0.39506172839506176,
+    "fpr": 0.0,
+    "fp": 0,
+    "cihaz_gun_yanlis_alarm": 0.0
+   },
+   {
+    "butce": 0.00025,
+    "esik": -0.031410686671733856,
+    "precision": 0.9130434782608695,
+    "recall": 0.3230769230769231,
+    "f1": 0.47727272727272724,
+    "fpr": 0.00022251891410769915,
+    "fp": 2,
+    "cihaz_gun_yanlis_alarm": 0.6666666666666666
+   },
+   {
+    "butce": 0.0005,
+    "esik": -0.0331711620092392,
+    "precision": 0.8518518518518519,
+    "recall": 0.35384615384615387,
+    "f1": 0.5,
+    "fpr": 0.0004450378282153983,
+    "fp": 4,
+    "cihaz_gun_yanlis_alarm": 1.3333333333333333
+   },
+   {
+    "butce": 0.001,
+    "esik": -0.053756628185510635,
+    "precision": 0.7647058823529411,
+    "recall": 0.4,
+    "f1": 0.5252525252525253,
+    "fpr": 0.0008900756564307966,
+    "fp": 8,
+    "cihaz_gun_yanlis_alarm": 2.6666666666666665
+   },
+   {
+    "butce": 0.0025,
+    "esik": -0.11895661801099777,
+    "precision": 0.6140350877192983,
+    "recall": 0.5384615384615384,
+    "f1": 0.5737704918032787,
+    "fpr": 0.002447708055184691,
+    "fp": 22,
+    "cihaz_gun_yanlis_alarm": 7.333333333333333
+   },
+   {
+    "butce": 0.005,
+    "esik": -0.19650409370660782,
+    "precision": 0.4567901234567901,
+    "recall": 0.5692307692307692,
+    "f1": 0.5068493150684931,
+    "fpr": 0.004895416110369382,
+    "fp": 44,
+    "cihaz_gun_yanlis_alarm": 14.666666666666666
+   },
+   {
+    "butce": 0.01,
+    "esik": -1.1527727246284485,
+    "precision": 0.34074074074074073,
+    "recall": 0.7076923076923077,
+    "f1": 0.46,
+    "fpr": 0.009902091677792612,
+    "fp": 89,
+    "cihaz_gun_yanlis_alarm": 29.666666666666668
+   }
+  ]
+ },
+ "sure": {
+  "pair": {
+   "kenar": 5286,
+   "tur_s": 0.078,
+   "cikarim_ms_pencere": 0.141
+  },
+  "session": {
+   "kenar": 9252,
+   "tur_s": 0.093,
+   "cikarim_ms_pencere": 0.221
+  }
+ },
+ "aciklama": {
+  "pair": {
+   "xgb": {
+    "iat_std": 2.8010001182556152,
+    "in_degree": 1.2619999647140503,
+    "dst_bytes_up": 1.1920000314712524,
+    "session_dur_mean": 0.9649999737739563,
+    "periodicity": 0.5360000133514404,
+    "long_n_bursts": 0.45100000500679016,
+    "top_host_share": 0.33000001311302185,
+    "size_down_mean": 0.2809999883174896,
+    "size_up_std": 0.2759999930858612,
+    "bytes_up": 0.2590000033378601,
+    "long_interval": 0.21199999749660492,
+    "long_bytes_up": 0.16699999570846558
+   },
+   "gnn": {
+    "iat_std": 5.705,
+    "dst_bytes_up": 4.674,
+    "size_down_std": 2.661,
+    "session_dur_mean": 2.561,
+    "long_periodicity": 1.481,
+    "host_bytes_up": 1.059,
+    "up_vs_history__dolu": 1.035,
+    "in_degree": 0.951,
+    "host_sessions": 0.927,
+    "hist_presence": 0.808,
+    "long_trend__dolu": 0.676,
+    "hist_presence__dolu": 0.632
+   },
+   "gnn_en_buyuk_artik": 0.10885500907897949
+  },
+  "session": {
+   "xgb": {
+    "session_dur_mean": 1.9429999589920044,
+    "long_interval": 1.6069999933242798,
+    "iat_std": 1.4240000247955322,
+    "in_degree": 1.1390000581741333,
+    "dst_bytes_up": 1.0520000457763672,
+    "long_periodicity": 0.9639999866485596,
+    "ch_doh": 0.9539999961853027,
+    "bytes_up": 0.8410000205039978,
+    "long_n_bursts": 0.6110000014305115,
+    "size_down_std": 0.5,
+    "long_bytes_up": 0.39100000262260437,
+    "host_bytes_up": 0.2680000066757202
+   },
+   "gnn": {
+    "iat_std": 4.68,
+    "long_interval": 2.882,
+    "session_dur_mean": 2.289,
+    "dst_bytes_up": 2.252,
+    "dst_uplink_ratio": 1.265,
+    "long_n_bursts": 1.054,
+    "size_down_std": 0.784,
+    "size_up_std__dolu": 0.59,
+    "host_uplink_ratio": 0.584,
+    "dst_age": 0.529,
+    "top_host_share": 0.525,
+    "host_bytes_up": 0.44
+   },
+   "gnn_en_buyuk_artik": 0.17924284934997559
+  }
+ }
+}

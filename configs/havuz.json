@@ -1,0 +1,17 @@
+{
+ "ad": "havuz_v1",
+ "sure_s": 21600,
+ "yavaslik": 15,
+ "kosular": [
+  {"ad": "kosu_01", "tohum": 101, "bolme": "train", "sizinti": true},
+  {"ad": "kosu_02", "tohum": 102, "bolme": "train", "sizinti": true},
+  {"ad": "kosu_03", "tohum": 103, "bolme": "train", "sizinti": true},
+  {"ad": "kosu_04", "tohum": 104, "bolme": "train", "sizinti": true},
+  {"ad": "kosu_05", "tohum": 105, "bolme": "train", "sizinti": true},
+  {"ad": "kosu_06", "tohum": 106, "bolme": "train", "sizinti": false},
+  {"ad": "kosu_07", "tohum": 201, "bolme": "val", "sizinti": true},
+  {"ad": "kosu_08", "tohum": 202, "bolme": "val", "sizinti": true},
+  {"ad": "kosu_09", "tohum": 301, "bolme": "test", "sizinti": true},
+  {"ad": "kosu_10", "tohum": 302, "bolme": "test", "sizinti": true}
+ ]
+}

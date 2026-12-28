@@ -1,0 +1,10 @@
+{
+ "ad": "duman",
+ "sure_s": 60,
+ "yavaslik": 0.5,
+ "kosular": [
+  {"ad": "duman_01", "tohum": 1, "bolme": "duman", "sizinti": true},
+  {"ad": "duman_02", "tohum": 2, "bolme": "duman", "sizinti": true},
+  {"ad": "duman_03", "tohum": 3, "bolme": "duman", "sizinti": false}
+ ]
+}

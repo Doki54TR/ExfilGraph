@@ -1,0 +1,189 @@
+{
+  "ortam": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "torch-geometric": "2.8.1",
+    "pandas": "3.1.2",
+    "networkx": "3.7",
+    "dpkt": "1.9.8"
+  },
+  "ctu13_s11": {
+    "satir": 107251,
+    "benzersiz_etiket": 58,
+    "dagilim": {
+      "UNLABELED / hedef=None": 96377,
+      "DOS / hedef=0": 8143,
+      "BENIGN / hedef=0": 2710,
+      "C2 / hedef=0": 21
+    }
+  },
+  "simulasyon": {
+    "paket": 664467,
+    "dusen": 0,
+    "kapsam_disi_paket": 0,
+    "sure_s": 3598.5,
+    "en_uzun_sessizlik_s": 6.59,
+    "cihaz": 12,
+    "oturum": 1290,
+    "akis_dilimi": 1486,
+    "port_yeniden_kullanimi": 2,
+    "etiketler": {
+      "benign_doh": {
+        "oturum": 510,
+        "dilim": 525,
+        "bytes_up": 1404556,
+        "bytes_down": 1899878
+      },
+      "benign_kisisel_senkron": {
+        "oturum": 5,
+        "dilim": 8,
+        "bytes_up": 191205,
+        "bytes_down": 45688
+      },
+      "benign_telemetri": {
+        "oturum": 12,
+        "dilim": 156,
+        "bytes_up": 466872,
+        "bytes_down": 119275
+      },
+      "benign_video": {
+        "oturum": 122,
+        "dilim": 135,
+        "bytes_up": 11147535,
+        "bytes_down": 235699616
+      },
+      "benign_web": {
+        "oturum": 612,
+        "dilim": 622,
+        "bytes_up": 10466672,
+        "bytes_down": 182269135
+      },
+      "benign_yedekleme": {
+        "oturum": 26,
+        "dilim": 26,
+        "bytes_up": 47561706,
+        "bytes_down": 450756
+      },
+      "exfil_doh": {
+        "oturum": 1,
+        "dilim": 4,
+        "bytes_up": 9634,
+        "bytes_down": 9708
+      },
+      "exfil_quic": {
+        "oturum": 1,
+        "dilim": 5,
+        "bytes_up": 38948,
+        "bytes_down": 9439
+      },
+      "exfil_tls": {
+        "oturum": 1,
+        "dilim": 5,
+        "bytes_up": 19702,
+        "bytes_down": 4167
+      }
+    },
+    "seyrelen_doh_kenari": 4,
+    "graflar": {
+      "300s": {
+        "graf": 13,
+        "kenar": 854,
+        "pozitif_kenar": 14,
+        "pozitif_oran": 0.01639
+      },
+      "3600s": {
+        "graf": 2,
+        "kenar": 182,
+        "pozitif_kenar": 6,
+        "pozitif_oran": 0.03297
+      }
+    },
+    "pcap_bayt": 49379625,
+    "pcap_gz_bayt": 10678840,
+    "pcap_gz_sha256": "91655c757cbc24fd065d051d85c1917be3f9bc78bf4b7db047b5ac0d7cfaca73",
+    "denetim_s": 19,
+    "denetim_bellek_mib": 469,
+    "kosu": "pilot_01",
+    "tohum": 901,
+    "bolme": "pilot",
+    "senaryo_sha256": "41d715e6d8fff5db7911ba8090e9e2603e101456862a16e31cd6fe8517abf175",
+    "laboratuvar_s": 3770,
+    "en_cok_bellek_artisi_mib": 736,
+    "en_az_bos_bellek_mib": 10558,
+    "bos_oranlari": {
+      "periodicity": 0.197,
+      "hist_presence": 0.067
+    },
+    "kenar_medyanlari": {
+      "benign_doh": {
+        "uplink_ratio": 0.425,
+        "rate_up": 29.163,
+        "periodicity": 0.0,
+        "session_dur_mean": 10.61
+      },
+      "benign_doh+exfil_doh": {
+        "uplink_ratio": 0.442,
+        "rate_up": 36.232,
+        "periodicity": 0.0,
+        "session_dur_mean": 54.287
+      },
+      "benign_kisisel_senkron": {
+        "uplink_ratio": 0.815,
+        "rate_up": 92.48,
+        "periodicity": 0.555,
+        "session_dur_mean": 194.642
+      },
+      "benign_telemetri": {
+        "uplink_ratio": 0.829,
+        "rate_up": 10.167,
+        "periodicity": 0.975,
+        "session_dur_mean": 213.045
+      },
+      "benign_video": {
+        "uplink_ratio": 0.046,
+        "rate_up": 336.745,
+        "periodicity": 0.81,
+        "session_dur_mean": 29.822
+      },
+      "benign_web": {
+        "uplink_ratio": 0.054,
+        "rate_up": 75.883,
+        "periodicity": 0.0,
+        "session_dur_mean": 9.185
+      },
+      "benign_yedekleme": {
+        "uplink_ratio": 0.991,
+        "rate_up": 6818.09,
+        "periodicity": 0.584,
+        "session_dur_mean": 11.995
+      },
+      "exfil_quic": {
+        "uplink_ratio": 0.914,
+        "rate_up": 22.463,
+        "periodicity": null,
+        "session_dur_mean": 186.109
+      },
+      "exfil_tls": {
+        "uplink_ratio": 0.891,
+        "rate_up": 12.427,
+        "periodicity": null,
+        "session_dur_mean": 115.709
+      }
+    }
+  },
+  "ufu_doh_exf": {
+    "satir": 1048575,
+    "benzersiz_etiket": 2,
+    "dagilim": {
+      "BENIGN / hedef=0": 1016438,
+      "EXFIL / hedef=1": 32137
+    },
+    "kopya_satir": 26318,
+    "ip_veya_zaman_damgasi_sutunu": [],
+    "deger_araligi": [
+      0.0,
+      1.0
+    ],
+    "etiket_blok_degisimi": 2
+  }
+}

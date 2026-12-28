@@ -1,0 +1,2 @@
+# Yalnızca Linux/WSL laboratuvarı (Python 3.12 ile denendi).
+aioquic==1.10.0
